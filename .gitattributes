@@ -9,3 +9,9 @@
 *.pdf  binary
 *.xlsx binary
 *.zip  binary
+
+# Exclude the scripts of the experiment and the tools from GitHub's language
+# statistics; the ABAP files of the experiment still count
+experiment/**/*.py linguist-documentation
+experiment/**/*.ps1 linguist-documentation
+tools/** linguist-documentation
