@@ -2,7 +2,7 @@
 
 One line per rule. Cite rules by number (Rule 3.12). Apply them to new and changed ABAP code.
 
-Generated from `20-Best-Practices/README.md` and `docs/ABAP-Development-Rules.md` of ABAPGuide (https://github.com/serhatmercan/ABAPGuide) by `tools/build_compact_rules.py`; do not edit by hand. The rules document holds the binding text and the reasons.
+Generated from `20-Best-Practices/README.md`, `docs/ABAP-Development-Rules.md` and the "Find It Fast" table of `README.md` of ABAPGuide (https://github.com/serhatmercan/ABAPGuide) by `tools/build_compact_rules.py`; do not edit by hand. The rules document holds the binding text and the reasons.
 
 ## 1 Language Version
 - 1.1 Know the ABAP language version of every object you change
@@ -183,3 +183,35 @@ Generated from `20-Best-Practices/README.md` and `docs/ABAP-Development-Rules.md
 - 15.5 Never paste customer data into a prompt
 - 15.6 Connect an assistant only to your own sandbox, and restrict what it may write
 - 15.7 Treat a tool's success message as a claim; read back the result
+
+## Where to look
+
+The files to read for a task. Paths are relative to the root of ABAPGuide. In a project that copied this file, read them under `../ABAPGuide/` when the guide is cloned next to the project, or under https://github.com/serhatmercan/ABAPGuide/blob/master/.
+
+- Get the language fundamentals right: 01-ABAP-Basics/README.md, 02-Data-Types/README.md, 03-Variables/README.md, 04-Operators/README.md, 05-Control-Statements/README.md
+- Work with internal tables and modern expressions: 06-Loops/README.md, 07-Internal-Tables/README.md
+- Read or write database data safely: 08-Open-SQL/README.md, 15-BAPIs/README.md
+- Structure and reuse code: 09-Modularization/README.md, 10-Objects/README.md
+- Build a report or a screen: 11-Classical-Reports/README.md, 12-Selection-Screens/README.md, 13-ALV/README.md
+- Run a report in the background or exchange files: 11-Classical-Reports/README.md
+- Load data into a transaction that has no API: 14-Function-Modules/README.md, 15-BAPIs/README.md
+- Integrate or extend standard SAP: 14-Function-Modules/README.md, 15-BAPIs/README.md, 16-BADIs/README.md, 17-Enhancements/README.md
+- Report messages, raise exceptions and keep logs: 18-Debugging/README.md, 15-BAPIs/README.md
+- Tune runtime and memory: 19-Performance/README.md
+- Review code against a checklist: 20-Best-Practices/README.md
+- Write unit tests and test doubles: 22-ABAP-Unit/README.md
+- Debug a problem or read a short dump: 23-Debugging-Troubleshooting/README.md, 18-Debugging/README.md
+- Send a mail with attachments: 24-Mail/README.md, 11-Classical-Reports/README.md
+- Call or provide an HTTP/REST service: 25-HTTP-REST/README.md, 09-Modularization/README.md
+- Let users maintain settings and Customizing: 26-Maintenance-Views/README.md, 08-Open-SQL/README.md
+- Protect data from concurrent changes: 27-Lock-Objects/README.md, 08-Open-SQL/README.md
+- Print a form or get a PDF: 28-Adobe-Forms/README.md, 24-Mail/README.md
+- Transport a change and pass the quality gates: 29-Transport-Quality-Gates/README.md, 22-ABAP-Unit/README.md
+- Set up the tools or an AI assistant: 30-Tools-AI-Assistance/README.md, 20-Best-Practices/README.md
+- Give an AI assistant the rules, and see what they changed: ai/README.md, experiment/README.md
+- Start an approval process or react to a business event: 31-Business-Workflow/README.md, 10-Objects/README.md
+- Exchange documents with other systems (IDoc, ALE): 32-IDoc-ALE/README.md, 15-BAPIs/README.md
+- Define tables, data elements and domains (ABAP Dictionary): 33-ABAP-Dictionary/README.md, 26-Maintenance-Views/README.md, 02-Data-Types/README.md
+- Check authorizations and find out why a check failed: 34-Authorization-Checks/README.md, 26-Maintenance-Views/README.md, 22-ABAP-Unit/README.md
+- Assign document numbers and log changes: 35-Number-Ranges-Change-Documents/README.md, 08-Open-SQL/README.md, 27-Lock-Objects/README.md
+- Decide between classic and modern: 21-Classic-vs-Modern-ABAP/README.md

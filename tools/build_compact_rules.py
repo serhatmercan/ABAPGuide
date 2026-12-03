@@ -1,4 +1,4 @@
-"""Build ai/AGENTS.md, the compact rule file, from Chapter 20 and the rules.
+"""Build ai/AGENTS.md, the compact rule file, from Chapter 20, the rules and the README.
 
 Every rule of sections 1-13 and 15 of docs/ABAP-Development-Rules.md gets one
 line. The text is the rule's line in Chapter 20 (20-Best-Practices/README.md):
@@ -6,13 +6,20 @@ a bullet that ends with a single "[Rule n.m](...)" link, in a section before
 the Scope Note, outside "Refactoring Legacy Code". When Chapter 20 has no line
 for a rule, the rule's heading is used and the rule is named on stderr.
 
+After the rules, the section "Where to look" has one line per row of the
+README table "Find It Fast": the task, then the linked files as paths from the
+guide's root. A row without a link, or a link to a missing file, is an input
+error.
+
 Usage (from any folder; Python 3.10 or later):
     python tools/build_compact_rules.py            write ai/AGENTS.md
     python tools/build_compact_rules.py --check    exit 1 if ai/AGENTS.md is not current
     python tools/build_compact_rules.py --stdout   print the file instead of writing it
 
-Exit codes: 0 success, 1 --check found a difference, 2 input error
-(for example two Chapter 20 lines for the same rule).
+Exit codes: 0 success; 1 --check found a difference, or an input error
+(for example two Chapter 20 lines for the same rule, or a "Find It Fast"
+row that links a missing file), reported on stderr; 2 invalid command-line
+arguments (argparse).
 """
 from __future__ import annotations
 
@@ -24,7 +31,9 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 RULES = ROOT / "docs" / "ABAP-Development-Rules.md"
 CHAPTER_20 = ROOT / "20-Best-Practices" / "README.md"
+README = ROOT / "README.md"
 OUTPUT = ROOT / "ai" / "AGENTS.md"
+REPOSITORY = "https://github.com/serhatmercan/ABAPGuide"
 
 SKIPPED_RULE_SECTIONS = {"0", "14"}  # purpose and status; deviations from Clean ABAP
 SKIPPED_CHAPTER_SECTIONS = ("Refactoring Legacy Code",)  # worked example, cites rules it applies
@@ -36,11 +45,23 @@ HEADER = (
     "One line per rule. Cite rules by number (Rule 3.12). "
     "Apply them to new and changed ABAP code.\n"
     "\n"
-    "Generated from `20-Best-Practices/README.md` and `docs/ABAP-Development-Rules.md` "
-    "of ABAPGuide (https://github.com/serhatmercan/ABAPGuide) by "
+    "Generated from `20-Best-Practices/README.md`, `docs/ABAP-Development-Rules.md` "
+    "and the \"Find It Fast\" table of `README.md` "
+    f"of ABAPGuide ({REPOSITORY}) by "
     "`tools/build_compact_rules.py`; do not edit by hand. "
     "The rules document holds the binding text and the reasons.\n"
 )
+
+MAP_SECTION = "Find It Fast"
+MAP_HEADER = (
+    "\n## Where to look\n"
+    "\n"
+    "The files to read for a task. Paths are relative to the root of ABAPGuide. "
+    "In a project that copied this file, read them under `../ABAPGuide/` when the guide "
+    f"is cloned next to the project, or under {REPOSITORY}/blob/master/.\n"
+    "\n"
+)
+LINK = re.compile(r"\]\(([^)#\s]+)(?:#[^)]*)?\)")
 
 LINE = re.compile(r"^- (?P<text>.+?) — \[Rule (?P<num>\d+\.\d+)\]\([^)]*\)\.?$")
 
@@ -68,6 +89,36 @@ def chapter_lines(text: str) -> dict[str, str]:
     return lines
 
 
+def topic_map(text: str) -> list[str]:
+    """Return one line per row of the README table "Find It Fast"; fail on a row without a valid link."""
+    lines: list[str] = []
+    section = ""
+    rows = 0
+    for raw in text.splitlines():
+        heading = re.match(r"^## \S+ (.*)$", raw)
+        if heading:
+            if section == MAP_SECTION:
+                break
+            section = heading.group(1).strip()
+            continue
+        if section != MAP_SECTION or not raw.startswith("|"):
+            continue
+        rows += 1
+        if rows <= 2:  # header row and separator row
+            continue
+        cells = [cell.strip() for cell in raw.strip().strip("|").split("|")]
+        paths = LINK.findall(cells[-1])
+        if len(cells) != 2 or not paths:
+            raise SystemExit(f'error: README "{MAP_SECTION}" row without a task and a link: {raw}')
+        for path in paths:
+            if not (ROOT / path).is_file():
+                raise SystemExit(f'error: README "{MAP_SECTION}" links a missing file: {path}')
+        lines.append(f"- {cells[0]}: {', '.join(paths)}\n")
+    if not lines:
+        raise SystemExit(f'error: README has no "{MAP_SECTION}" table')
+    return lines
+
+
 def build() -> tuple[str, list[str]]:
     rules = RULES.read_text(encoding="utf-8")
     short = chapter_lines(CHAPTER_20.read_text(encoding="utf-8"))
@@ -87,6 +138,8 @@ def build() -> tuple[str, list[str]]:
             if num not in short:
                 missing.append(num)
             out.append(f"- {num} {short.get(num, rule.group(2).strip())}\n")
+    out.append(MAP_HEADER)
+    out.extend(topic_map(README.read_text(encoding="utf-8")))
     return "".join(out), missing
 
 
