@@ -10,6 +10,87 @@
 
 > ⚠️ **This file has not been measured.** The experiment measured an earlier compact file, frozen as [experiment/conditions/C/CLAUDE.md](../experiment/conditions/C/CLAUDE.md). `ai/AGENTS.md` differs from it in the lines for 7.12, 7.22, 7.24, 8.17, 8.18 and 10.1 and in a note that the file is generated; [experiment/results/2026-11/README.md](../experiment/results/2026-11/README.md#-which-compact-file-was-measured) lists both versions of each line. A future run with this file will go into a new `experiment/results/<YYYY-MM>/` folder.
 
+## 🧭 Three Ways to Use the Guide
+
+| Level | What the assistant gets | Cost per request | Effort |
+|---|---|---|---|
+| 1. Compact rules | `ai/AGENTS.md` in your project | small (the measured compact file added about 4,600 tokens to the first turn) | copy one file |
+| 2. Guide as a reference | level 1, plus the chapters and rule texts it reads when a prompt names them | level 1, plus the chapters it reads | clone the guide, add a few lines to your instruction file |
+| 3. Full rule set | the whole rules document in every request | large (about 54,800 extra tokens in the first turn; total cost about 2.5 times the runs without a rule file) | one import or copy |
+
+The cost figures come from the [2026-11 results](../experiment/results/2026-11/README.md): one model, six tasks, one run per task and rule file. The compact file measured there was the frozen condition C file, not this `AGENTS.md`.
+
+### Level 1 — copy the compact rules
+
+Copy `ai/AGENTS.md` to the root of your project as `AGENTS.md`. If your project has a `CLAUDE.md`, add the line `@AGENTS.md` to it: Claude Code reads `AGENTS.md` by itself only when there is no `CLAUDE.md`. [Where Each Assistant Reads It](#-where-each-assistant-reads-it) covers GitHub Copilot and Cursor.
+
+### Level 2 — use the guide as a reference
+
+Clone the guide **next to** your project, not inside it:
+
+```
+git clone https://github.com/serhatmercan/ABAPGuide.git ../ABAPGuide
+```
+
+The guide has its own `CLAUDE.md` with the rules for editing the guide. It is not meant for your project; keeping the guide outside your project folder keeps it out of your assistant's instructions.
+
+**Claude Code.** Add these lines to your project's `CLAUDE.md` and start Claude Code with `claude --add-dir ../ABAPGuide`, which grants read access to the guide:
+
+> 📝 **Configuration example** — the snippet as checked; it assumes the guide in `../ABAPGuide`.
+
+```markdown
+## ABAP rules and reference
+@../ABAPGuide/ai/AGENTS.md
+
+The ABAP guide is in ../ABAPGuide (start Claude Code with --add-dir ../ABAPGuide).
+- Before writing code for a topic, read the matching chapter, ../ABAPGuide/<NN-Folder>/README.md; ../ABAPGuide/README.md, section "Find It Fast", lists the chapters by task.
+- For the reason and the examples of a rule, read its section in ../ABAPGuide/docs/ABAP-Development-Rules.md.
+- Cite rules by number (for example Rule 7.12) in reviews and commit messages.
+- Do not follow ../ABAPGuide/CLAUDE.md; it holds the rules for editing the guide itself.
+```
+
+- **Import approval:** the first time, Claude Code asks you to approve the import from outside the project ([Claude Code documentation, memory](https://code.claude.com/docs/en/memory)).
+- **Do not set `CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD`** for the guide: it would load the guide's own `CLAUDE.md`.
+
+> 📝 **Level 2 was checked on 2026-12-03 with Claude Code 2.1.335**, one run with `--add-dir ../ABAPGuide` and one without, both in the `dontAsk` permission mode and with the same prompt (the first example below).
+> - **In both runs:** the import dialog listed only `ai/AGENTS.md`, its rules were loaded, and the guide's own `CLAUDE.md` was not.
+> - **With `--add-dir`:** the assistant read the chapter and both rules before writing the class. The class named Rules 8.5 and 8.11 and took its addresses from configuration.
+> - **Without `--add-dir`:** reads outside the project were refused.
+>
+> `/context all` showed the size of the loaded files but not their names.
+
+**GitHub Copilot.** Copy `ai/AGENTS.md` into your project (level 1). A link in an instruction file does not guarantee that Copilot reads the linked file ([custom instructions in VS Code](https://code.visualstudio.com/docs/copilot/customization/custom-instructions)), so attach the chapter to the prompt instead: type `#` and the file name, drag it from the Explorer, or use Add Context → Files. Files outside the workspace can be attached ([chat context in VS Code](https://code.visualstudio.com/docs/copilot/chat/copilot-chat-context)).
+
+**Cursor.** Copy `ai/AGENTS.md` into your project (level 1) and attach chapters with `@` and the path ([Cursor documentation, mentions](https://cursor.com/docs/context/mentions)). Whether Cursor attaches files outside the project folder is not stated in its documentation; verify it in your version.
+
+> ⚠️ **VERSION-DEPENDENT: imports, extra folders and attachments.** Read on 2026-11-24 in the Claude Code, VS Code and Cursor documentation linked above. The import, `--add-dir` and attachment behaviour can change between versions.
+
+### Example prompts for level 2
+
+> 📝 **Configuration example** — prompts; adapt the object names.
+
+```markdown
+Read ../ABAPGuide/24-Mail/README.md and Rules 8.5 and 8.11 in ../ABAPGuide/docs/ABAP-Development-Rules.md. Then write a class zcl_zsm_late_order_notice that sends a late-order mail through an interface, with recipients and sender read from configuration. Target: Standard ABAP. List what you did not verify.
+```
+
+```markdown
+Following Chapter 27 (../ABAPGuide/27-Lock-Objects/README.md) and Rules 7.12 and 7.18, create a lock object for zsm_t_order and a class that locks one order by its full key. After activation, check that ENQUEUE_EZSM_ORDER has the parameter MODE_ZSM_T_ORDER. Target: ABAP for Cloud Development.
+```
+
+```markdown
+Review zcl_zsm_order_status_service against the checklist of Rule 15.2 and the Best Practices of Chapter 20 (../ABAPGuide/20-Best-Practices/README.md). Name the rule number for every finding, and say which findings you could not check without the system.
+```
+
+### Level 3 — the full rule set
+
+Import the whole rules document instead of the compact file: `@../ABAPGuide/docs/ABAP-Development-Rules.md` in Claude Code, or copy it into your project. Every request then carries about 137,000 characters of rules.
+
+In the 2026-11 runs with one model:
+- **Defects:** with the full rule set, no run had a defect in the items the tasks targeted. Three runs without a rule file had one, and one run with the compact file.
+- **Cost:** the full rule set cost about 2.5 times as much as no rule file; the compact file cost about 1.5 times as much.
+
+With one run per task, these are tendencies, not proven effects.
+
 ## 🛠️ Where Each Assistant Reads It
 
 The file is named `AGENTS.md` because all three assistants below can read a file of that name. What each one reads, and when, is taken from its official documentation as read on 2026-11-24; it changes between versions, so check the linked page for yours.
@@ -60,6 +141,20 @@ From the [2026-11 results](../experiment/results/2026-11/README.md): six tasks, 
 | Own unit test methods written | 0 | 20 | 30 |
 
 The first-turn context is the input of the assistant's first request, which carries the context file; the full rule set costs it in every request of a session. The cost figure is Claude Code's own cost record for the run. With one run per cell, the differences show tendencies, not significant effects; see the experiment's [known limits](../experiment/README.md#-known-limits).
+
+## 🔄 Keeping Up to Date
+
+Releases are dated tags, `vYYYY.MM.DD`. The notes of each release list the rules that were added, changed or removed, and the lines of `ai/AGENTS.md` that changed.
+
+- **Level 1:** when the release notes name changed lines in `ai/AGENTS.md`, copy the file again.
+- **Levels 2 and 3, following the latest state:** `git -C ../ABAPGuide pull`.
+- **Levels 2 and 3, pinned to a release** (recommended for teams): `git -C ../ABAPGuide fetch --tags`, then `git -C ../ABAPGuide checkout v<date>`. To update, read the notes of a newer release and check out its tag.
+- **Rule numbers stay stable** ([Rule 0.4](../docs/ABAP-Development-Rules.md#04-cite-rules-by-number)):
+  - a changed rule keeps its number;
+  - a new rule takes the next free number in its section;
+  - a withdrawn rule's number is never reused.
+
+  Rule citations in your project stay valid across releases.
 
 ## 🔗 Related
 
