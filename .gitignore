@@ -4,3 +4,6 @@
 # OS / editor noise
 .DS_Store
 Thumbs.db
+
+# Python bytecode from running the tools
+__pycache__/
