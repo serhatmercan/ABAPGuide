@@ -12,6 +12,14 @@ That last part is the point. Real SAP systems run several generations of ABAP at
 - **Examples are illustrative.** They are written to teach a pattern, not to be dropped into production unchanged. See [How to Use](#-how-to-use).
 - **Not official SAP documentation.** For anything version-sensitive, the [ABAP Keyword Documentation](https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/index.htm) is the authority.
 
+## 🤖 Use It with Your AI Assistant
+
+1. **Copy the rules into your project.** Put [ai/AGENTS.md](ai/AGENTS.md), one line per rule, at the root of your ABAP project. Claude Code, GitHub Copilot and Cursor can read a file of that name.
+2. **Use the guide as a reference.** Clone this repository next to your project, point your instruction file to it, and name chapters and rules in your prompts ("follow Chapter 24 and Rules 8.5 and 8.11").
+3. **Give it the full rule set** when cost matters less than detail: [docs/ABAP-Development-Rules.md](docs/ABAP-Development-Rules.md). In a [small experiment](experiment/README.md) it cost about 2.5 times as much as no rule file, the compact file about 1.5 times.
+
+[ai/README.md](ai/README.md) covers how each assistant reads these files, with an instruction snippet to paste, example prompts and how to keep your copy up to date.
+
 ## ✨ Highlights
 
 - **35 structured chapters** plus a quick-reference Examples section
@@ -125,7 +133,7 @@ The Context column lists every lifecycle label a chapter uses, in the short form
    - **Complete examples** — self-contained programs or classes (for instance the ALV reports in [Chapter 13](13-ALV/README.md)). These show a full working structure.
    - **Contextual snippets** — the majority. They demonstrate one statement or pattern and assume surrounding declarations. Adapt the names and types to your own program.
 4. **Examples are illustrative, not production-ready as-is.** They are simplified to make the pattern visible: error handling, authorization checks and locking are shown where they are the point being made, and abbreviated where they are not. Review any snippet against your own standards before using it, and syntax-check it in your target system.
-5. **Working with an AI assistant?** Copy [ai/AGENTS.md](ai/AGENTS.md), the rules in one line each, into your repository; [ai/README.md](ai/README.md) explains where Claude Code, GitHub Copilot and Cursor read it, and [experiment/README.md](experiment/README.md) shows what the rule files changed in a small, documented experiment.
+5. **Working with an AI assistant?** See [Use It with Your AI Assistant](#-use-it-with-your-ai-assistant).
 
 ## ⚙️ Compatibility & Version Notes
 
