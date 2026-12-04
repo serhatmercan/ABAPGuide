@@ -208,9 +208,16 @@ A fixed infix per object type tells the reader what kind of object a name refers
 | Text table | the table name with a `t` suffix | `zsm_t_ordstatt` |
 | Number range object | `ZSM_` + up to 6 characters | `ZSM_ORDNR` |
 | Change document object | `ZSM_` + up to 11 characters | `ZSM_ORDHDR` |
-| CDS view | `ZSM_I_` | `ZSM_I_Order` |
-| CDS projection view | `ZSM_C_` | `ZSM_C_Order` |
-| CDS table function | `ZSM_F_` | `ZSM_F_OrderAging` |
+| CDS view entity: basic or interface view | `ZSM_I_` | `ZSM_I_SalesOrder` |
+| CDS view entity: consumption or projection view | `ZSM_C_` | `ZSM_C_SalesOrder` |
+| CDS view entity: restricted reuse view (RAP base) | `ZSM_R_` | `ZSM_R_SalesOrder` |
+| CDS view entity: private view | `ZSM_P_` | `ZSM_P_SalesOrderTotals` |
+| CDS table function | `ZSM_TF_` | `ZSM_TF_OrderAging` |
+| SQL view of a CDS DDIC-based view (`@AbapCatalog.sqlViewName`, existing views only) | `ZSM_SQ_` | `ZSM_SQ_SORDER` |
+| CDS access control | the name of the entity it protects | `ZSM_I_SalesOrder` |
+| CDS metadata extension | the name of the entity it annotates | `ZSM_C_SalesOrder` |
+| Service definition | `ZSM_UI_` for a UI service, `ZSM_API_` for a Web API | `ZSM_UI_SalesOrder` |
+| Service binding | the service definition name + `_O4` (OData V4) or `_O2` (OData V2) | `ZSM_UI_SalesOrder_O4` |
 | Report | `zsm_r_` | `zsm_r_order_overview` |
 | Function group | `zsm_fg_` | `zsm_fg_ord_prio` |
 | Maintenance view | `zsm_v_` | `zsm_v_ord_prio` |
@@ -227,6 +234,10 @@ A fixed infix per object type tells the reader what kind of object a name refers
 | Local test helper | `lth_` | `lth_order_builder` |
 
 > 📝 Database table and view names have at most 16 characters, according to the ABAP Keyword Documentation; ADT applies the same limit when it creates a table. With `zsm_t_` or `zsm_v_` that leaves ten characters, so these names abbreviate (2.3).
+
+> 📝 The CDS prefixes follow the view types of SAP's virtual data model (VDM): `I_` basic and interface views, `C_` consumption views, `R_` restricted reuse views, `P_` private views **[verify]**. After the prefix comes a descriptive name in CamelCase, such as `ZSM_I_SalesOrder`. CDS names are not case-sensitive, according to the ABAP Keyword Documentation, so the CamelCase is for the reader only. A CDS entity name has at most 30 characters and is in the namespace of all global types. An AMDP class that implements a table function follows the class row. CDSGuide applies these rows in [CDS Development Rules, section 2](https://github.com/serhatmercan/CDSGuide/blob/master/docs/CDS-Development-Rules.md#2-naming).
+
+> 📝 A CDS DDIC-based view generates an SQL view whose name `@AbapCatalog.sqlViewName` sets. It has at most 16 characters, according to the ABAP Keyword Documentation. `ZSM_SQ_` keeps it apart from maintenance views (`zsm_v_`) and leaves nine characters. New development uses view entities, which have no SQL view.
 
 > 📝 Lock object names must start with `E`, so the lock object row puts `E` in front of the namespace instead of using a lower-case infix.
 
