@@ -1877,7 +1877,7 @@ SELECT * FROM (table_name) INTO TABLE @<rows>.
 
 Authorization objects are specific to each application and each project. An invented object looks authoritative and gets copied.
 
-Use a standard object only when the example is about exactly that object. Otherwise, put a marker comment in the place where the check belongs. CDSGuide uses the same marker. This is a team rule. See [34-Authorization-Checks](../34-Authorization-Checks/README.md#-where-the-check-belongs).
+Use a standard object only when the example is about exactly that object. Otherwise, put a marker comment in the place where the check belongs. CDSGuide's access control examples use the placeholders `<auth_object>` and `<auth_field>` instead, because a CDS role names the object inside its condition ([CDS Development Rules 8.1](https://github.com/serhatmercan/CDSGuide/blob/master/docs/CDS-Development-Rules.md#81-write-a-role-for-every-entity-that-abap-sql-reads-and-that-holds-restricted-data)). This is a team rule. See [34-Authorization-Checks](../34-Authorization-Checks/README.md#-where-the-check-belongs).
 
 ```abap
 " ✅
