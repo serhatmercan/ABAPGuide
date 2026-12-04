@@ -212,6 +212,8 @@ A fixed infix per object type tells the reader what kind of object a name refers
 | CDS view entity: consumption or projection view | `ZSM_C_` | `ZSM_C_SalesOrder` |
 | CDS view entity: restricted reuse view (RAP base) | `ZSM_R_` | `ZSM_R_SalesOrder` |
 | CDS view entity: private view | `ZSM_P_` | `ZSM_P_SalesOrderTotals` |
+| CDS abstract entity | `ZSM_AE_` | `ZSM_AE_OrderCancelParam` |
+| CDS view extension | `ZSM_XV_` | `ZSM_XV_SalesOrderExt` |
 | CDS table function | `ZSM_TF_` | `ZSM_TF_OrderAging` |
 | SQL view of a CDS DDIC-based view (`@AbapCatalog.sqlViewName`, existing views only) | `ZSM_SQ_` | `ZSM_SQ_SORDER` |
 | CDS access control | the name of the entity it protects | `ZSM_I_SalesOrder` |
