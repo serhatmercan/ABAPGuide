@@ -11,12 +11,16 @@ README table "Find It Fast": the task, then the linked files as paths from the
 guide's root. A row without a link, or a link to a missing file, is an input
 error.
 
+--check also checks context7.json, if present: every rule there must end with
+"(ABAPGuide Rule n.m)", and n.m must be a rule of the rules document that has a
+line in ai/AGENTS.md.
+
 Usage (from any folder; Python 3.10 or later):
     python tools/build_compact_rules.py            write ai/AGENTS.md
     python tools/build_compact_rules.py --check    exit 1 if ai/AGENTS.md is not current
     python tools/build_compact_rules.py --stdout   print the file instead of writing it
 
-Exit codes: 0 success; 1 --check found a difference, or an input error
+Exit codes: 0 success; 1 --check found a difference or a context7.json error, or an input error
 (for example two Chapter 20 lines for the same rule, or a "Find It Fast"
 row that links a missing file), reported on stderr; 2 invalid command-line
 arguments (argparse).
@@ -24,6 +28,7 @@ arguments (argparse).
 from __future__ import annotations
 
 import argparse
+import json
 import pathlib
 import re
 import sys
@@ -34,6 +39,8 @@ CHAPTER_20 = ROOT / "20-Best-Practices" / "README.md"
 README = ROOT / "README.md"
 OUTPUT = ROOT / "ai" / "AGENTS.md"
 REPOSITORY = "https://github.com/serhatmercan/ABAPGuide"
+CONTEXT7 = ROOT / "context7.json"
+CONTEXT7_CITE = re.compile(r"\(ABAPGuide Rule (\d+\.\d+)\)")
 
 SKIPPED_RULE_SECTIONS = {"0", "14"}  # purpose and status; deviations from Clean ABAP
 SKIPPED_CHAPTER_SECTIONS = ("Refactoring Legacy Code",)  # worked example, cites rules it applies
@@ -143,6 +150,32 @@ def build() -> tuple[str, list[str]]:
     return "".join(out), missing
 
 
+def context7_errors(agents_text: str) -> list[str] | None:
+    """Check the rules of context7.json against the rules document and the generated ai/AGENTS.md.
+
+    Every rule must end with "(ABAPGuide Rule n.m)", and n.m must be a rule heading
+    of the rules document and a line of ai/AGENTS.md. Returns None without the file."""
+    if not CONTEXT7.exists():
+        return None
+    try:
+        rules = json.loads(CONTEXT7.read_text(encoding="utf-8")).get("rules", [])
+    except (json.JSONDecodeError, AttributeError) as exc:
+        return [f"cannot be read: {exc}"]
+    existing = set(re.findall(r"^### (\d+\.\d+) ", RULES.read_text(encoding="utf-8"), re.M))
+    in_agents = set(re.findall(r"^- (\d+\.\d+) ", agents_text, re.M))
+    errors = []
+    for index, rule in enumerate(rules, start=1):
+        cited = CONTEXT7_CITE.findall(rule)
+        if not cited or not rule.rstrip().endswith(f"(ABAPGuide Rule {cited[-1]})"):
+            errors.append(f'rule {index} does not end with "(ABAPGuide Rule n.m)": {rule[:60]}...')
+        for num in cited:
+            if num not in existing:
+                errors.append(f"rule {index} cites Rule {num}, which does not exist")
+            elif num not in in_agents:
+                errors.append(f"rule {index} cites Rule {num}, which is not in ai/AGENTS.md")
+    return errors
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     group = parser.add_mutually_exclusive_group()
@@ -158,11 +191,22 @@ def main() -> int:
         sys.stdout.buffer.write(data)
         return 0
     if args.check:
+        ok = True
         if OUTPUT.exists() and OUTPUT.read_bytes() == data:
             print("ai/AGENTS.md is current.")
-            return 0
-        print("ai/AGENTS.md is not current; run python tools/build_compact_rules.py", file=sys.stderr)
-        return 1
+        else:
+            print("ai/AGENTS.md is not current; run python tools/build_compact_rules.py", file=sys.stderr)
+            ok = False
+        errors = context7_errors(text)
+        if errors is None:
+            print("context7.json: not present, not checked.")
+        elif errors:
+            for error in errors:
+                print(f"context7.json: {error}", file=sys.stderr)
+            ok = False
+        else:
+            print("context7.json: every rule names a rule that exists and is in ai/AGENTS.md.")
+        return 0 if ok else 1
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT.write_bytes(data)
     print(f"Wrote {OUTPUT.relative_to(ROOT).as_posix()} ({len(data)} bytes).")
