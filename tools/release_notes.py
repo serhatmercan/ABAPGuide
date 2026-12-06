@@ -9,10 +9,12 @@ Groups, in this order:
                   chore(...), and Conventional Commits without a scope
   Other           subjects that are not Conventional Commits
 
-The notes also list the rule headings of docs/ABAP-Development-Rules.md that
-were added, changed or removed in the range, and the rule lines of
-ai/AGENTS.md that changed, so users of a copied ai/AGENTS.md see whether to
-copy it again.
+The notes also list the rules of docs/ABAP-Development-Rules.md that were
+added or removed in the range, whose heading changed, or whose text changed
+under an unchanged heading, and whether text outside the rules changed. For
+ai/AGENTS.md they report every change: the rule lines that changed and the
+other sections (the header, "Where to look") that were added, changed or
+removed, so users of a copied file see whether to copy it again.
 
 Usage (from the repository; Python 3.10 or later, standard library only):
     python tools/release_notes.py [--from REV] [--to REV] [--title TEXT] [--out FILE]
@@ -87,6 +89,42 @@ def rule_headings(text: str | None) -> dict[str, str]:
     return {m.group(1): m.group(2).strip() for m in re.finditer(r"^### (\d+\.\d+) (.*)$", text, re.M)}
 
 
+def rule_bodies(text: str | None) -> tuple[dict[str, str], str]:
+    """Return rule number -> body (the lines up to the next ## or ### heading), and the text outside rules."""
+    bodies: dict[str, list[str]] = {}
+    outside: list[str] = []
+    current = None
+    for line in (text or "").splitlines():
+        rule = re.match(r"^### (\d+\.\d+) ", line)
+        if rule:
+            current = rule.group(1)
+            bodies[current] = []
+            continue
+        if re.match(r"^#{2,3} ", line):
+            current = None
+        (bodies[current] if current else outside).append(line)
+    return {n: "\n".join(b).strip() for n, b in bodies.items()}, "\n".join(outside).strip()
+
+
+def agents_sections(text: str | None) -> dict[str, str]:
+    """Return the sections of ai/AGENTS.md that are not rule sections: heading -> content.
+
+    The text before the first ## heading is returned under the key "the header"."""
+    sections: dict[str, list[str]] = {"the header": []}
+    current: str | None = "the header"
+    for line in (text or "").splitlines():
+        heading = re.match(r"^## (.*)$", line)
+        if heading:
+            name = heading.group(1).strip()
+            current = None if re.match(r"\d+ ", name) else f'section "{name}"'
+            if current:
+                sections[current] = []
+            continue
+        if current:
+            sections[current].append(line)
+    return {k: "\n".join(v).strip() for k, v in sections.items()}
+
+
 def agents_lines(text: str | None) -> dict[str, str]:
     if not text:
         return {}
@@ -123,32 +161,45 @@ def build(frm: str | None, to: str, title: str | None) -> str:
              + ("" if frm else " There is no earlier tag, so this covers the whole history."), ""]
 
     # rule set and compact file
-    old_rules, new_rules = rule_headings(file_at(frm, RULES)), rule_headings(file_at(to, RULES))
+    old_rules_text, new_rules_text = file_at(frm, RULES), file_at(to, RULES)
+    old_rules, new_rules = rule_headings(old_rules_text), rule_headings(new_rules_text)
     added, changed, removed = compare(old_rules, new_rules)
     lines += ["## Rule set", ""]
     if frm is None:
         lines.append(f"- `{RULES}` has {len(new_rules)} rules in this release.")
     else:
-        if not (added or changed or removed):
-            lines.append("- No rule heading added, changed or removed.")
+        (old_bodies, old_outside), (new_bodies, new_outside) = rule_bodies(old_rules_text), rule_bodies(new_rules_text)
+        body_changed = sorted((n for n in set(old_bodies) & set(new_bodies)
+                               if n not in changed and old_bodies[n] != new_bodies[n]), key=number_key)
+        if not (added or changed or removed or body_changed):
+            lines.append("- No rule added, changed or removed.")
         lines += [f"- Added: Rule {n} — {new_rules[n]}" for n in added]
         lines += [f"- Heading changed: Rule {n} — {new_rules[n]}" for n in changed]
+        lines += [f"- Text changed, heading unchanged: Rule {n} — {new_rules[n]}" for n in body_changed]
         lines += [f"- Removed heading: Rule {n} — {old_rules[n]}" for n in removed]
+        if old_outside != new_outside:
+            lines.append("- Text outside the rules changed (status, introductions or section texts).")
     old_agents_text, new_agents_text = file_at(frm, AGENTS), file_at(to, AGENTS)
     old_agents, new_agents = agents_lines(old_agents_text), agents_lines(new_agents_text)
     if new_agents_text is None:
         lines.append(f"- `{AGENTS}` does not exist in this release.")
     elif old_agents_text is None:
         lines.append(f"- `{AGENTS}` is new in this release ({len(new_agents)} rule lines).")
+    elif old_agents_text == new_agents_text:
+        lines.append(f"- `{AGENTS}` is unchanged; a copied file is still current.")
     else:
+        lines.append(f"- `{AGENTS}` changed; copy it again.")
         a_added, a_changed, a_removed = compare(old_agents, new_agents)
-        if not (a_added or a_changed or a_removed):
-            lines.append(f"- `{AGENTS}`: no rule line changed; a copied file is still current.")
-        else:
-            lines.append(f"- `{AGENTS}` changed; copy it again. Changed rule lines:")
-            lines += [f"  - added {n}: {new_agents[n]}" for n in a_added]
-            lines += [f"  - changed {n}: {new_agents[n]}" for n in a_changed]
-            lines += [f"  - removed {n}" for n in a_removed]
+        lines += [f"  - rule line added {n}: {new_agents[n]}" for n in a_added]
+        lines += [f"  - rule line changed {n}: {new_agents[n]}" for n in a_changed]
+        lines += [f"  - rule line removed {n}" for n in a_removed]
+        old_sections, new_sections = agents_sections(old_agents_text), agents_sections(new_agents_text)
+        for name in new_sections:
+            if name not in old_sections:
+                lines.append(f"  - {name} added")
+            elif old_sections[name] != new_sections[name]:
+                lines.append(f"  - {name} changed")
+        lines += [f"  - {name} removed" for name in old_sections if name not in new_sections]
     lines.append("")
 
     # commits by group
