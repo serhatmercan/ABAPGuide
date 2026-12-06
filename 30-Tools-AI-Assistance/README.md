@@ -90,7 +90,7 @@ An AI coding assistant writes plausible ABAP quickly, including names and APIs t
 - **A request to list what it did not verify** ([Rule 15.4](../docs/ABAP-Development-Rules.md#154-ask-the-assistant-to-list-what-it-did-not-verify)).
 - **No customer data** in any prompt ([Rule 15.5](../docs/ABAP-Development-Rules.md#155-never-paste-customer-data-into-a-prompt)).
 
-Its output is reviewed against the checklist of [Rule 15.2](../docs/ABAP-Development-Rules.md#152-review-generated-abap-against-this-checklist-before-accepting-it) like any other code.
+Its output is reviewed like any other code, against the checklist of [Rule 15.2](../docs/ABAP-Development-Rules.md#152-review-generated-abap-against-this-checklist-before-accepting-it), which lists the typical mistakes of generated ABAP: invented names, syntax beyond the target release, ABAP SQL host variables without `@` and `FOR ALL ENTRIES` with an empty driver table.
 
 **Example X1 — a context file for an ABAP repository.**
 

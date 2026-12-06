@@ -2920,6 +2920,9 @@ An assistant writes plausible code quickly, including plausible names that do no
 | Authorization check present, or the marker in guide examples | 8.1, 8.2 |
 | No invented objects, APIs, parameters or authorization objects: every name exists in the system or is a labelled `zsm` placeholder | 2.6, 8.2 |
 | Only released APIs where the cloud language version is targeted | 1.2 |
+| Only syntax that the target language version and release support; nothing the assistant knows only from a newer release | 1.1, 1.4 |
+| ABAP SQL host variables escaped with `@` in the strict syntax | 7.1 |
+| `FOR ALL ENTRIES` only after a check that the driver table is not empty | 7.4 |
 | No release or support-package claims without verification; release-dependent content labelled `VERSION-DEPENDENT` | 1.1, 0.1 |
 | The available checks ran before anything is claimed as checked | 13.1, 13.5 |
 | Generated and activated objects were read back, not only their success messages | 15.7 |
