@@ -134,6 +134,17 @@ The file is named `AGENTS.md` because all three assistants below can read a file
 - **OpenAI Codex:** copy `ai/AGENTS.md` to the root of your repository as `AGENTS.md`. Codex reads the `AGENTS.md` files from the project root down to the working directory. It stops adding them once their combined size reaches `project_doc_max_bytes`, 32 KiB by default. `ai/AGENTS.md` has 14,601 bytes, which leaves about 18 KiB for your own instructions ([Codex documentation, AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md), read on 2026-12-06).
 - **Windsurf (Devin Local):** copy `ai/AGENTS.md` to the root of your workspace as `AGENTS.md`. Windsurf's documentation now describes the product as Devin Local. Devin Local reads `AGENTS.md` as an always-on rule, at the workspace root and in each folder between the root and the folder it works in ([Devin Local documentation, AGENTS.md](https://docs.devin.ai/desktop/cascade/agents-md), read on 2026-12-06).
 
+## 🔎 Context7
+
+> ⚠️ **VERSION-DEPENDENT: Context7.** This section was read in the [Context7 documentation](https://context7.com/docs/) on 2026-12-06. Check it for your version.
+
+Context7 indexes public documentation and serves it to AI assistants on request. The guide is indexed as the library `/serhatmercan/abapguide`; its library page is `https://context7.com/serhatmercan/abapguide`.
+
+- **What it gives:** a search across the chapters and their code snippets. Context7 also adds the rules of the root file `context7.json` to the documentation it returns, as recommendations. Those rules are a subset of `ai/AGENTS.md`: the core rules, each ending with its number, for example "(ABAPGuide Rule 7.4)".
+- **How an assistant uses it:** through the Context7 MCP server. Its tools `resolve-library-id` and `query-docs` find a library and query it. Name the library ID in the prompt to skip the lookup, for example "use context7 with /serhatmercan/abapguide for lock objects". Without the MCP server, the library page shows the indexed content as text.
+- **What it does not replace:** Context7 answers when the assistant asks, so the rules are not in every request. Keep the copied `ai/AGENTS.md` (Level 1) for the rules every change must follow, and use Context7 to look up the details on demand, as Level 2 does with a clone.
+- **Freshness:** Context7 refreshes the index on its own schedule, so it can lag behind the latest release. For a fixed state, use a clone pinned to a release tag (see [Keeping Up to Date](#-keeping-up-to-date)).
+
 ## 💰 Measured Cost: Full Rule Set Versus Compact File
 
 From the [2026-11 results](../experiment/results/2026-11/README.md): six tasks, one run per task and condition, one model (`claude-opus-5-5`) in Claude Code `2.1.331`. Condition C used the earlier compact file described above, not `ai/AGENTS.md`.
