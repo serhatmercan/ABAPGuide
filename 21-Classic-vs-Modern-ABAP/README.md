@@ -224,7 +224,25 @@ These two belong to the planned SAP-Architecture-Guide; this guide names them so
 - **Key-user extensibility** is meant for people who know the business process rather than ABAP: custom fields, custom logic in prepared places and similar adaptations, made in SAP Fiori apps instead of ADT **[verify: how key-user extensibility is done and which apps offer it]**. The ABAP Keyword Documentation lists ABAP for Key Users as a third language version for the code written there.
 - **Side-by-side extensibility** runs outside the SAP S/4HANA system, for example in the SAP BTP ABAP environment, and reaches SAP S/4HANA through its remote APIs, the objects with release contract C2 **[verify: SAP's description of side-by-side extensibility, including events]**. Code written in the SAP BTP ABAP environment follows the same rules as developer extensibility.
 
-> 📝 **Three tiers on-premise.** The on-premise system used for this guide delivers an ATC check variant `ABAP_CLOUD_DEVELOPMENT_3TIER`, whose description names a three-tier extensibility model. SAP's description of the tiers and of how classic code fits into them belongs to the planned SAP-Architecture-Guide **[verify: SAP's description of the three-tier extensibility model]**.
+### Clean Core Levels A to D
+
+> ⚠️ **VERSION-DEPENDENT: SAP's clean core levels.** Read on 2026-12-06 in two lessons of SAP's course "Practicing Clean Core Extensibility for SAP S/4HANA Cloud": [Exploring Clean Core Extensibility Best Practices](https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/explaining-extensibility-model-best-practices_e290f382-800e-40ef-a203-85a13115f487) and [Setting Up For Clean Core Development](https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud/creating-tier-2-cloud-apis_a75bf2cd-815c-42bb-8d3b-2bba4931ecad). SAP's ABAP extensibility guide of August 2025, which introduced the levels, could not be read for this chapter **[verify: the level definitions in SAP's current ABAP extensibility guide]**.
+
+SAP rates every extension on a scale from A to D, by the kinds of SAP objects it uses. The lessons describe the scale for SAP S/4HANA Cloud Private Edition and say that level A matches the way SAP S/4HANA Cloud Public Edition is extended.
+
+| Level | What the extension uses | ATC finding in the variant the lessons describe |
+|---|---|---|
+| **A** | Only released APIs and released extension points: ABAP Cloud, in the system or side by side | none |
+| **B** | Also classic APIs, the SAP objects that SAP classifies for use in classic ABAP, such as BAPIs or `CL_GUI_ALV_GRID`; code in Standard ABAP | priority 3, information |
+| **C** | Also internal SAP objects that are neither released nor classified as classic APIs, such as internal function modules or reads of SAP tables | priority 2, warning |
+| **D** | Objects and techniques SAP does not recommend: modifications, implicit enhancements, writes to SAP tables, and objects classified as `noAPI` | priority 1, error |
+
+- **The lowest level counts.** According to the lessons, an extension is rated by the lowest-rated object or technique it uses.
+- **Levels can move.** SAP can reclassify an internal object as a classic API or as not recommended, which moves the extensions that use it to level B or D.
+- **Software components:** the lessons map software components in ABAP Cloud to level A and classic ones to levels B, C and D. The authorization object `S_ABPLNGVS` can keep developers to ABAP for Cloud Development, that is, to level A.
+- **ATC:** the lessons name no SAP variant for the levels. They describe a team variant: a copy of `ABAP_CLOUD_DEVELOPMENT_DEFAULT` with the checks for allowed SAP enhancement technologies, usage of APIs, critical statements and customer modifications added. Other sources name a delivered variant `ABAP_CLEAN_CORE_DEVELOPMENT` **[verify: whether your system delivers a clean core check variant, and its name]**.
+
+> 📝 **Three tiers, the earlier model.** Before the levels, SAP described a three-tier extensibility model: tier 1 ABAP Cloud, tier 2 classic APIs made usable for ABAP Cloud through released wrappers, and tier 3 classic ABAP. According to the lessons, the levels replace the tiers, and code built under the tier guidance does not have to be migrated. The on-premise system used for this guide still delivers an ATC check variant `ABAP_CLOUD_DEVELOPMENT_3TIER`, whose description names the three-tier model.
 
 Adapting existing custom code to these rules is a separate task with its own tools; see [29-Transport-Quality-Gates](../29-Transport-Quality-Gates/README.md#adapting-custom-code-usage-data-and-readiness-checks).
 

@@ -154,7 +154,7 @@ Coding rules: docs/ABAP-Development-Rules.md. Cite rules by number (Rule 2.6).
 - For version questions link the ABAP Keyword Documentation (latest index
   URL as in the root README).
 - External links are limited to official SAP documentation (help.sap.com,
-  ABAP Keyword Documentation), SAP's Clean ABAP style guide, the sibling
+  ABAP Keyword Documentation, SAP Learning at https://learning.sap.com/), SAP's Clean ABAP style guide, the sibling
   guides in github.com/serhatmercan, and the established open-source ABAP
   projects listed here:
   - abap2xlsx (https://github.com/abap2xlsx/abap2xlsx)
