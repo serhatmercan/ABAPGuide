@@ -333,6 +333,7 @@ ABAP Unit is taught in [22-ABAP-Unit](../22-ABAP-Unit/README.md).
 - Claim a check in the guides only after it ran, and record it — [Rule 13.5](../docs/ABAP-Development-Rules.md#135-claim-a-check-in-the-guides-only-after-it-ran-and-record-it).
 - Release no always-active breakpoint: no `BREAK-POINT` without `ID` and no `BREAK` macro — [Rule 13.6](../docs/ABAP-Development-Rules.md#136-release-no-always-active-breakpoint-no-break-point-without-id-and-no-break-user-macro).
 - Bundle one logical change per transport request, released only after the checks of 13.1 — [Rule 13.7](../docs/ABAP-Development-Rules.md#137-bundle-one-logical-change-per-transport-request-and-release-it-only-after-the-checks-of-131).
+- Rate custom code by SAP's clean core levels and record the target level per package — [Rule 13.8](../docs/ABAP-Development-Rules.md#138-rate-custom-code-by-saps-clean-core-levels-and-record-the-target-level-per-package).
 
 The checks and the transport rules are taught in [29-Transport-Quality-Gates](../29-Transport-Quality-Gates/README.md).
 

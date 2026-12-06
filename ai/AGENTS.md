@@ -174,6 +174,7 @@ Generated from `20-Best-Practices/README.md`, `docs/ABAP-Development-Rules.md` a
 - 13.5 Claim a check in the guides only after it ran, and record it
 - 13.6 Release no always-active breakpoint: no `BREAK-POINT` without `ID` and no `BREAK` macro
 - 13.7 Bundle one logical change per transport request, released only after the checks of 13.1
+- 13.8 Rate custom code by SAP's clean core levels and record the target level per package
 
 ## 15 AI-Assisted Development
 - 15.1 Cite the rules by number in CLAUDE.md and similar instruction files

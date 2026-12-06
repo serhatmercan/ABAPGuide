@@ -2854,6 +2854,20 @@ A request is the unit that is imported, tested and, if needed, corrected in the 
 
 This is a team rule. See [29-Transport-Quality-Gates](../29-Transport-Quality-Gates/README.md#-request-hygiene-and-common-release-errors).
 
+### 13.8 Rate custom code by SAP's clean core levels and record the target level per package
+
+SAP rates every extension from level A, which uses only released APIs and extension points, to level D, which uses modifications and other techniques SAP does not recommend. An extension takes the level of the lowest-rated object it uses. A target level per package turns that rating into a decision and tells reviewers which ATC findings to expect.
+
+- Record the target level of every package that holds custom code.
+- New code targets level A.
+- Level B only with a written reason, for example a classic API without a released successor.
+- Level C findings need an ATC exemption with an approver (13.2).
+- Level D only where no other way exists; record it as upgrade debt, to be checked at every upgrade.
+
+> ⚠️ **VERSION-DEPENDENT: clean core levels.** SAP's level definitions and the ATC checks that rate them change over time; see [21-Classic-vs-Modern-ABAP](../21-Classic-vs-Modern-ABAP/README.md#clean-core-levels-a-to-d).
+
+This is a team rule. See [21-Classic-vs-Modern-ABAP](../21-Classic-vs-Modern-ABAP/README.md#clean-core-levels-a-to-d).
+
 ---
 
 ## 14 Deviations from Clean ABAP
@@ -2884,7 +2898,7 @@ These rules are decisions of the team: they have no basis in Clean ABAP or the A
 | Testing | 10.1, 10.2 (default risk level and duration), 10.10 |
 | Comments | 11.5 (reason for each pragma), 11.6 |
 | Formatting | 12.1 |
-| Quality gates | 13.1, 13.2, 13.3, 13.4, 13.5, 13.6 (excluding the `BREAK` macro), 13.7 |
+| Quality gates | 13.1, 13.2, 13.3, 13.4, 13.5, 13.6 (excluding the `BREAK` macro), 13.7, 13.8 |
 | AI-assisted development | 15.1–15.7 |
 
 ### Rules from the ABAP Programming Guidelines

@@ -27,6 +27,7 @@
     "Never invent an authorization object; in examples, mark where the check belongs instead of naming an object. (ABAPGuide Rule 8.2)",
     "Use WITH PRIVILEGED ACCESS only with a written justification. (ABAPGuide Rule 8.3)",
     "Never hard-code credentials, hosts, destinations or any other value that differs per system or user. (ABAPGuide Rule 8.5)",
+    "Rate custom code by SAP's clean core levels A to D and record a target level per package: new code targets level A, level B needs a written reason, level C an ATC exemption. (ABAPGuide Rule 13.8)",
     "Review generated ABAP against the Rule 15.2 checklist: no invented objects or parameters, only released APIs for cloud code, no syntax beyond the target release. (ABAPGuide Rule 15.2)",
     "List what you did not verify: names, APIs and behaviour that only the target system can confirm. (ABAPGuide Rule 15.4)",
     "Treat a tool's success message as a claim; read back generated and activated objects. (ABAPGuide Rule 15.7)"
