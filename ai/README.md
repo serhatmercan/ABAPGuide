@@ -119,12 +119,20 @@ The file is named `AGENTS.md` because all three assistants below can read a file
 
 ### Cursor
 
-> ⚠️ **VERSION-DEPENDENT: rules in Cursor.** Source: [Cursor documentation, rules](https://cursor.com/docs/context/rules).
+> ⚠️ **VERSION-DEPENDENT: rules in Cursor.** Source: [Cursor documentation, rules](https://cursor.com/docs/context/rules), read on 2026-11-24; the documentation URL now redirects to another site.
 
 - Cursor reads `AGENTS.md` in the project root and in subfolders. Instructions of nested `AGENTS.md` files are combined with those of parent folders, the more specific taking precedence. `AGENTS.md` is plain Markdown without metadata.
 - Project rules in `.cursor/rules` are a different mechanism: they must use the `.mdc` extension with front matter (`description`, `globs`, `alwaysApply`); a plain `.md` file there is ignored by the rules system.
 
 **Use:** copy `ai/AGENTS.md` to the root of your repository as `AGENTS.md`.
+
+## 🧩 Other Assistants
+
+> ⚠️ **VERSION-DEPENDENT: instruction files in GitHub Copilot, OpenAI Codex and Windsurf.** Each line names its source, read on 2026-12-06. The documentation of Codex and Windsurf had recently moved to new sites; check the page for your version.
+
+- **GitHub Copilot:** copy `ai/AGENTS.md` to the root of your repository as `AGENTS.md`. Copilot Chat in VS Code, the Copilot cloud agent, Copilot code review and the Copilot CLI read it. Copilot Chat in Visual Studio and in JetBrains IDEs reads only `.github/copilot-instructions.md`, so put the same lines there as well ([support of custom instructions per feature](https://docs.github.com/en/copilot/reference/custom-instructions-support), read on 2026-12-06).
+- **OpenAI Codex:** copy `ai/AGENTS.md` to the root of your repository as `AGENTS.md`. Codex reads the `AGENTS.md` files from the project root down to the working directory. It stops adding them once their combined size reaches `project_doc_max_bytes`, 32 KiB by default. `ai/AGENTS.md` has 14,510 bytes, which leaves about 18 KiB for your own instructions ([Codex documentation, AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md), read on 2026-12-06).
+- **Windsurf (Devin Local):** copy `ai/AGENTS.md` to the root of your workspace as `AGENTS.md`. Windsurf's documentation now describes the product as Devin Local. Devin Local reads `AGENTS.md` as an always-on rule, at the workspace root and in each folder between the root and the folder it works in ([Devin Local documentation, AGENTS.md](https://docs.devin.ai/desktop/cascade/agents-md), read on 2026-12-06).
 
 ## 💰 Measured Cost: Full Rule Set Versus Compact File
 
