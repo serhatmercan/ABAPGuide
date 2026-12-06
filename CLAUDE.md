@@ -171,3 +171,6 @@ Coding rules: docs/ABAP-Development-Rules.md. Cite rules by number (Rule 2.6).
     documentation in VS Code (https://code.visualstudio.com/docs/), only
     the pages on Copilot, chat context and agent customization
   - Cursor (https://cursor.com/docs/)
+  - OpenAI Codex (https://learn.chatgpt.com/docs/), the pages on
+    Codex configuration such as AGENTS.md
+  - Windsurf, now documented as Devin Local (https://docs.devin.ai/)
