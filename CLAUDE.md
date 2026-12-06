@@ -174,3 +174,5 @@ Coding rules: docs/ABAP-Development-Rules.md. Cite rules by number (Rule 2.6).
   - OpenAI Codex (https://learn.chatgpt.com/docs/), the pages on
     Codex configuration such as AGENTS.md
   - Windsurf, now documented as Devin Local (https://docs.devin.ai/)
+- Also allowed: the Context7 documentation (https://context7.com/docs/),
+  for `context7.json`.

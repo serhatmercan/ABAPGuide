@@ -1,0 +1,34 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "ABAPGuide",
+  "description": "A practical SAP ABAP engineering reference for productive on-premise landscapes, from classic to modern syntax, with a lifecycle label on every technology and a numbered rule set for ABAP code.",
+  "excludeFolders": [
+    "experiment",
+    "tools",
+    ".github"
+  ],
+  "excludeFiles": [
+    "CLAUDE.md"
+  ],
+  "rules": [
+    "Know the ABAP language version of every object you change: Standard ABAP, ABAP for Cloud Development or ABAP for Key Users. (ABAPGuide Rule 1.1)",
+    "When targeting ABAP for Cloud Development, use only released APIs, in general with release contract C1, and objects of your own software component. (ABAPGuide Rule 1.2)",
+    "In Standard ABAP, prefer a released API over an unreleased one when both exist. (ABAPGuide Rule 1.3)",
+    "State the target language version above any code whose validity depends on it. (ABAPGuide Rule 1.4)",
+    "Never call code cloud-ready unless the ATC check variant ABAP_CLOUD_READINESS or a compile under ABAP for Cloud Development passed. (ABAPGuide Rule 1.5)",
+    "Name development objects by the object naming table: zcl_zsm_ classes, zif_zsm_ interfaces, zcx_zsm_ exception classes, zsm_t_ tables, where zsm is the placeholder for your namespace. (ABAPGuide Rule 2.6)",
+    "Do not write statements the ABAP Keyword Documentation classifies as obsolete, such as MOVE, REFRESH, header lines or FORM routines. (ABAPGuide Rule 3.16)",
+    "Write strict ABAP SQL: a comma-separated field list, every ABAP host variable escaped with @, and INTO after the query clauses. (ABAPGuide Rule 7.1)",
+    "Use FOR ALL ENTRIES only with a non-empty, de-duplicated driver table; an empty driver table removes the whole WHERE condition. (ABAPGuide Rule 7.4)",
+    "Write only to your own tables; change SAP standard data through BAPIs or released APIs. (ABAPGuide Rule 7.9)",
+    "Let the top-level caller own the transaction; reusable units such as methods and function modules never COMMIT WORK. (ABAPGuide Rule 7.10)",
+    "Close BAPI calls with BAPI_TRANSACTION_COMMIT or BAPI_TRANSACTION_ROLLBACK, decided by the caller that owns the transaction. (ABAPGuide Rule 7.11)",
+    "Check authorization wherever business data is read or changed, and evaluate sy-subrc after AUTHORITY-CHECK. (ABAPGuide Rule 8.1)",
+    "Never invent an authorization object; in examples, mark where the check belongs instead of naming an object. (ABAPGuide Rule 8.2)",
+    "Use WITH PRIVILEGED ACCESS only with a written justification. (ABAPGuide Rule 8.3)",
+    "Never hard-code credentials, hosts, destinations or any other value that differs per system or user. (ABAPGuide Rule 8.5)",
+    "Review generated ABAP against the Rule 15.2 checklist: no invented objects or parameters, only released APIs for cloud code, no syntax beyond the target release. (ABAPGuide Rule 15.2)",
+    "List what you did not verify: names, APIs and behaviour that only the target system can confirm. (ABAPGuide Rule 15.4)",
+    "Treat a tool's success message as a claim; read back generated and activated objects. (ABAPGuide Rule 15.7)"
+  ]
+}
