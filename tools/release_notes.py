@@ -11,7 +11,8 @@ Groups, in this order:
 
 The notes also list the rules of docs/ABAP-Development-Rules.md that were
 added or removed in the range, whose heading changed, or whose text changed
-under an unchanged heading, and whether text outside the rules changed. For
+under an unchanged heading, and whether text outside the rules changed;
+trailing blank lines and "---" separators of a rule do not count. For
 ai/AGENTS.md they report every change: the rule lines that changed and the
 other sections (the header, "Where to look") that were added, changed or
 removed, so users of a copied file see whether to copy it again.
@@ -103,7 +104,19 @@ def rule_bodies(text: str | None) -> tuple[dict[str, str], str]:
         if re.match(r"^#{2,3} ", line):
             current = None
         (bodies[current] if current else outside).append(line)
-    return {n: "\n".join(b).strip() for n, b in bodies.items()}, "\n".join(outside).strip()
+    return {n: "\n".join(trim_body(b)) for n, b in bodies.items()}, "\n".join(outside).strip()
+
+
+def trim_body(lines: list[str]) -> list[str]:
+    """Drop leading blank lines, and trailing blank lines and "---" separators: a separator
+    moves to the new rule when a rule is added after this one."""
+    end = len(lines)
+    while end and lines[end - 1].strip() in ("", "---"):
+        end -= 1
+    start = 0
+    while start < end and not lines[start].strip():
+        start += 1
+    return lines[start:end]
 
 
 def agents_sections(text: str | None) -> dict[str, str]:
