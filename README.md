@@ -1,5 +1,11 @@
 # ABAPGuide — A Practical SAP ABAP Engineering Reference
 
+**At a glance**
+
+- **35 chapters**, with a lifecycle label on every technology.
+- **153 numbered rules for AI assistants:** copy [ai/AGENTS.md](ai/AGENTS.md) into your project, one line per rule ([Use It with Your AI Assistant](#-use-it-with-your-ai-assistant)).
+- **Measured:** in 6 tasks, the assistant made 3 mistakes that the tests did not catch without the rules, none with the full rule set, and one with an earlier compact file ([results](experiment/results/2026-11/README.md)).
+
 A working reference for SAP ABAP as it is actually written in productive landscapes — from classic procedural and dynpro code through ABAP Objects to modern expression syntax and ABAP SQL. Built from accumulated real SAP project notes, patterns and examples, and organised so that each technology carries an explicit **lifecycle status**: what is current, what is classic but still live, and what is there for historical reference.
 
 That last part is the point. Real SAP systems run several generations of ABAP at once. A reference that shows only the newest syntax is no help when you open a twelve-year-old pricing routine; one that shows everything without saying which is which is no help either.
