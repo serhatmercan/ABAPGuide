@@ -20,7 +20,7 @@ That last part is the point. Real SAP systems run several generations of ABAP at
 
 ## 🤖 Use It with Your AI Assistant
 
-1. **Copy the rules into your project.** Put [ai/AGENTS.md](ai/AGENTS.md), one line per rule, at the root of your ABAP project. Claude Code, GitHub Copilot and Cursor can read a file of that name.
+1. **Copy the rules into your project.** Put [ai/AGENTS.md](ai/AGENTS.md), one line per rule, at the root of your ABAP project. Claude Code, GitHub Copilot and Cursor can read a file of that name. Claude Code reads AGENTS.md only when the folder and the folders above it have no CLAUDE.md; with a CLAUDE.md, import the file there (`@path/to/AGENTS.md`). A project that uses both guides imports both files from its CLAUDE.md.
 2. **Use the guide as a reference.** Clone this repository next to your project, point your instruction file to it, and name chapters and rules in your prompts ("follow Chapter 24 and Rules 8.5 and 8.11").
 3. **Give it the full rule set** when cost matters less than detail: [docs/ABAP-Development-Rules.md](docs/ABAP-Development-Rules.md). In a [small experiment](experiment/README.md) it cost about 2.5 times as much as no rule file, the compact file about 1.5 times.
 
