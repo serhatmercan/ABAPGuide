@@ -213,6 +213,7 @@ A fixed infix per object type tells the reader what kind of object a name refers
 | CDS view entity: restricted reuse view (RAP base) | `ZSM_R_` | `ZSM_R_SalesOrder` |
 | CDS view entity: private view | `ZSM_P_` | `ZSM_P_SalesOrderTotals` |
 | CDS abstract entity | `ZSM_AE_` | `ZSM_AE_OrderCancelParam` |
+| CDS custom entity | `ZSM_CE_` | `ZSM_CE_PurchaseOrder` |
 | CDS view extension | `ZSM_XV_` | `ZSM_XV_SalesOrderExt` |
 | CDS table function | `ZSM_TF_` | `ZSM_TF_OrderAging` |
 | SQL view of a CDS DDIC-based view (`@AbapCatalog.sqlViewName`, existing views only) | `ZSM_SQ_` | `ZSM_SQ_SORDER` |
@@ -237,7 +238,7 @@ A fixed infix per object type tells the reader what kind of object a name refers
 
 > 📝 Database table and view names have at most 16 characters, according to the ABAP Keyword Documentation; ADT applies the same limit when it creates a table. With `zsm_t_` or `zsm_v_` that leaves ten characters, so these names abbreviate (2.3).
 
-> 📝 The CDS prefixes follow the view types of SAP's virtual data model (VDM): `I_` basic and interface views, `C_` consumption views, `R_` restricted reuse views, `P_` private views **[verify: SAP's VDM view types R_ and P_]**. After the prefix comes a descriptive name in CamelCase, such as `ZSM_I_SalesOrder`. CDS names are not case-sensitive, according to the ABAP Keyword Documentation, so the CamelCase is for the reader only. A CDS entity name has at most 30 characters and is in the namespace of all global types. An AMDP class that implements a table function follows the class row. CDSGuide applies these rows in [CDS Development Rules, section 2](https://github.com/serhatmercan/CDSGuide/blob/master/docs/CDS-Development-Rules.md#2-naming).
+> 📝 The CDS prefixes follow the view types of SAP's virtual data model (VDM): `I_` basic and interface views, `C_` consumption views, `R_` restricted reuse views, `P_` private views **[verify: SAP's VDM view types R_ and P_]**. After the prefix comes a descriptive name in CamelCase, such as `ZSM_I_SalesOrder`. CDS names are not case-sensitive, according to the ABAP Keyword Documentation, so the CamelCase is for the reader only. A CDS entity name has at most 30 characters and is in the namespace of all global types. A custom entity uses `ZSM_CE_`, not `ZSM_C_`, because it is not a consumption view. An AMDP class that implements a table function, and the class that implements a custom entity, follow the class row. CDSGuide applies these rows in [CDS Development Rules, section 2](https://github.com/serhatmercan/CDSGuide/blob/master/docs/CDS-Development-Rules.md#2-naming).
 
 > 📝 A CDS DDIC-based view generates an SQL view whose name `@AbapCatalog.sqlViewName` sets. It has at most 16 characters, according to the ABAP Keyword Documentation. `ZSM_SQ_` keeps it apart from maintenance views (`zsm_v_`) and leaves nine characters. New development uses view entities, which have no SQL view.
 
