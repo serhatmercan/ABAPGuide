@@ -1471,6 +1471,8 @@ ENDMETHOD.
 
 BAPIs follow their own commit protocol, and the caller ends it with the matching BAPI. That call also belongs to the transaction owner, not to the wrapper. See [15-BAPIs](../15-BAPIs/README.md#-commit--rollback).
 
+In an OData service built in SEGW, the framework is the transaction owner and commits: a CRUD method of the DPC issues no commit, `BAPI_TRANSACTION_COMMIT` included (GWGuide [Rule 6.1](https://github.com/serhatmercan/GWGuide/blob/master/docs/Gateway-Development-Rules.md#61-issue-no-commit-work-or-rollback-work-in-crud-methods) and [Rule 6.3](https://github.com/serhatmercan/GWGuide/blob/master/docs/Gateway-Development-Rules.md#63-do-not-commit-in-a-standalone-request-either-the-framework-commits-it)).
+
 ```abap
 " ✅ at the transaction owner, after the wrapper reported success
 CALL FUNCTION 'BAPI_TRANSACTION_COMMIT'
@@ -2423,6 +2425,8 @@ DATA quantities TYPE STANDARD TABLE OF zsm_s_material_quantity WITH DEFAULT KEY.
 A test fixes the intended behaviour, so the next change can be made without fear of silently breaking it.
 
 Classes built along section 5 (interfaces, constructor injection, small methods) are testable by design. Clean ABAP recommends writing testable code, and warns against obsessing about coverage numbers.
+
+The generated SEGW extension classes of an OData service (`zcl_zsm_mpc_ext`, `zcl_zsm_dpc_ext`) are exempt while they stay thin; test the classes behind them (GWGuide [Rule 12.1](https://github.com/serhatmercan/GWGuide/blob/master/docs/Gateway-Development-Rules.md#121-test-the-business-logic-with-abap-unit-in-the-classes-behind-the-dpc) and [Rule 12.2](https://github.com/serhatmercan/GWGuide/blob/master/docs/Gateway-Development-Rules.md#122-keep-the-dpc-thin-and-test-it-end-to-end-in-the-sap-gateway-client)).
 
 Requiring tests for every new class is a team rule.
 
