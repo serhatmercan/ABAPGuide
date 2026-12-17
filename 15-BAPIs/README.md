@@ -124,7 +124,7 @@ ENDTRY.
 
 > 💡 **`wait = abap_true`** is meant for the case where the *same* program must immediately re-read the document it just created or changed; otherwise leave it unset, because waiting costs time ([Rule 7.14](../docs/ABAP-Development-Rules.md#714-use-commit-work-and-wait-only-when-the-next-step-depends-on-the-update)). With `wait` set, the function module executes `COMMIT WORK AND WAIT` instead of `COMMIT WORK`, and reports a failed commit as a type `E` message in its `RETURN` parameter, a single `BAPIRET2` structure. The example above treats `E` and `A` there as a failed commit.
 
-> ⚠️ **Never call `BAPI_TRANSACTION_COMMIT` from inside a reusable wrapper** that other code calls. The wrapper does not know what else the caller has pending in the same SAP LUW. Raise an exception, or return the `BAPIRET2` table, and let the transaction owner decide.
+> ⚠️ **Never call `BAPI_TRANSACTION_COMMIT` from inside a reusable wrapper** that other code calls. The wrapper does not know what else the caller has pending in the same SAP LUW. Check `RETURN`, raise an exception on type `E` or `A` ([Rule 6.9](../docs/ABAP-Development-Rules.md#69-turn-sy-subrc-and-bapi-return-tables-into-exceptions-at-the-boundary)), and let the transaction owner decide.
 
 ## ✅ Best Practices
 
