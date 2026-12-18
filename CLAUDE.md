@@ -176,3 +176,6 @@ Coding rules: docs/ABAP-Development-Rules.md. Cite rules by number (Rule 2.6).
   - Windsurf, now documented as Devin Local (https://docs.devin.ai/)
 - Also allowed: the Context7 documentation (https://context7.com/docs/),
   for `context7.json`.
+- Also allowed: the author's own blog posts on SAP Community
+  (https://community.sap.com/t5/technology-blog-posts-by-members/), only
+  in `README.md` and `experiment/`. Other community posts stay out.
