@@ -26,6 +26,8 @@ That last part is the point. Real SAP systems run several generations of ABAP at
 
 [ai/README.md](ai/README.md) covers how each assistant reads these files, with an instruction snippet to paste, example prompts and how to keep your copy up to date.
 
+The experiment behind the rules is described in the blog post [Do Rules Help AI Assistants Write Better ABAP? I Measured It.](https://community.sap.com/t5/technology-blog-posts-by-members/do-rules-help-ai-assistants-write-better-abap-i-measured-it/ba-p/14541886) on SAP Community.
+
 Assistants with the Context7 MCP server can also query the guide on demand as `/serhatmercan/abapguide`. This adds to the copied rules and does not replace them; see [ai/README.md](ai/README.md#-context7).
 
 ## ✨ Highlights
