@@ -60,6 +60,8 @@ You need Claude Code, an MCP server for ADT that provides the tools named in `cl
 
 ## 📊 Results (2026-11)
 
+The blog post [Do Rules Help AI Assistants Write Better ABAP? I Measured It.](https://community.sap.com/t5/technology-blog-posts-by-members/do-rules-help-ai-assistants-write-better-abap-i-measured-it/ba-p/14541886) on SAP Community describes the experiment for a wider audience.
+
 Full tables, the pilot and every deviation: [experiment/results/2026-11/README.md](results/2026-11/README.md). Per condition, full run, 6 runs each:
 
 | Item | A (no file) | B (full rules) | C (compact file) |
