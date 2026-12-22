@@ -300,35 +300,74 @@ The module reads the data records of each IDoc, posts the business document and 
 
 Set the success status only for a posted document, and report every failure as status 51 with the application's messages ([Rule 7.21](../docs/ABAP-Development-Rules.md#721-set-an-idocs-success-status-only-for-a-posted-application-document-report-every-failure-as-an-error-status-with-the-applications-messages)). A 53 for a document that was not posted hides the error from everyone who monitors the interface.
 
-**Example E3 — the inbound decision.** Target: Standard ABAP and ABAP for Cloud Development. The class knows nothing about IDocs: it validates the order, posts it through an interface and decides `posted` or `rejected`.
+**Example E3 — the inbound decision.** Target: Standard ABAP and ABAP for Cloud Development. The class knows nothing about IDocs: it validates the order, posts it through an interface and decides `posted` or `rejected`. The poster checks the application's messages itself and raises `zcx_zsm_order_post_failed` when the order was not posted; the exception carries the error messages ([Rule 6.9](../docs/ABAP-Development-Rules.md#69-turn-sy-subrc-and-bapi-return-tables-into-exceptions-at-the-boundary)).
+
+```abap
+"! Raised when the application does not post an incoming order.
+"! MESSAGES holds the application's error messages; the inbound function
+"! module writes them into the IDoc status record (Rule 7.21).
+CLASS zcx_zsm_order_post_failed DEFINITION
+  PUBLIC
+  INHERITING FROM cx_static_check
+  FINAL
+  CREATE PUBLIC.
+
+  PUBLIC SECTION.
+    INTERFACES if_t100_message.
+    INTERFACES if_t100_dyn_msg.
+
+    TYPES: BEGIN OF message,
+             severity TYPE c LENGTH 1,
+             code     TYPE string,
+           END OF message.
+    TYPES message_table TYPE STANDARD TABLE OF message WITH EMPTY KEY.
+
+    DATA messages TYPE message_table READ-ONLY.
+
+    METHODS constructor
+      IMPORTING textid   LIKE if_t100_message=>t100key OPTIONAL
+                previous LIKE previous OPTIONAL
+                messages TYPE message_table OPTIONAL.
+ENDCLASS.
+
+
+CLASS zcx_zsm_order_post_failed IMPLEMENTATION.
+  METHOD constructor ##ADT_SUPPRESS_GENERATION.
+    super->constructor( previous = previous ).
+    CLEAR me->textid.
+    IF textid IS INITIAL.
+      if_t100_message~t100key = if_t100_message=>default_textid.
+    ELSE.
+      if_t100_message~t100key = textid.
+    ENDIF.
+    me->messages = messages.
+  ENDMETHOD.
+ENDCLASS.
+```
 
 ```abap
 "! Posts an incoming order in the application, for example through a
-"! BAPI. Implementations never commit (Rule 7.10).
+"! BAPI. Implementations never commit (Rule 7.10) and turn the
+"! application's error messages into an exception (Rule 6.9).
 INTERFACE zif_zsm_order_poster PUBLIC.
-  TYPES: BEGIN OF message,
-           severity TYPE c LENGTH 1,
-           code     TYPE string,
-         END OF message.
-  TYPES messages TYPE STANDARD TABLE OF message WITH EMPTY KEY.
-  TYPES: BEGIN OF posting,
-           document TYPE c LENGTH 10,
-           messages TYPE messages,
-         END OF posting.
+  TYPES messages TYPE zcx_zsm_order_post_failed=>message_table.
+  TYPES document TYPE c LENGTH 10.
 
   "! @parameter order | Validated order
-  "! @parameter result | Document number, and the application's messages
+  "! @parameter result | Number of the posted document
+  "! @raising zcx_zsm_order_post_failed | The order was not posted; the exception carries the application's messages
   METHODS post
     IMPORTING order         TYPE zif_zsm_order_sender=>order
-    RETURNING VALUE(result) TYPE posting.
+    RETURNING VALUE(result) TYPE document
+    RAISING   zcx_zsm_order_post_failed.
 ENDINTERFACE.
 ```
 
 ```abap
 "! Decides what an incoming order leads to: it rejects incomplete orders,
-"! posts the others and reports rejected as soon as the application
-"! returns an error. The inbound function module turns the outcome into
-"! the IDoc status (Rule 7.21).
+"! posts the others and reports rejected when the poster raises. The
+"! inbound function module turns the outcome into the IDoc status
+"! (Rule 7.21).
 CLASS zcl_zsm_order_inbound DEFINITION PUBLIC FINAL CREATE PUBLIC.
   PUBLIC SECTION.
     TYPES: BEGIN OF ENUM outcome,
@@ -338,7 +377,7 @@ CLASS zcl_zsm_order_inbound DEFINITION PUBLIC FINAL CREATE PUBLIC.
            END OF ENUM outcome.
     TYPES: BEGIN OF processing_result,
              outcome  TYPE outcome,
-             document TYPE c LENGTH 10,
+             document TYPE zif_zsm_order_poster=>document,
              messages TYPE zif_zsm_order_poster=>messages,
            END OF processing_result.
 
@@ -378,24 +417,21 @@ CLASS zcl_zsm_order_inbound IMPLEMENTATION.
       RETURN.
     ENDIF.
 
-    DATA(posting) = poster->post( order ).
-    result-messages = posting-messages.
-
-    " Posted only if the application reported no error (Rule 7.21)
-    IF line_exists( posting-messages[ severity = 'E' ] )
-    OR line_exists( posting-messages[ severity = 'A' ] ).
-      result-outcome = rejected.
-    ELSE.
-      result-outcome  = posted.
-      result-document = posting-document.
-    ENDIF.
+    TRY.
+        result-document = poster->post( order ).
+        result-outcome  = posted.
+      CATCH zcx_zsm_order_post_failed INTO DATA(post_failed).
+        " Not posted: the messages go into the status record (Rule 7.21)
+        result-outcome  = rejected.
+        result-messages = post_failed->messages.
+    ENDTRY.
   ENDMETHOD.
 ENDCLASS.
 ```
 
 **Example E4 — the inbound function module.**
 
-> 📝 **Contextual snippet** — a function module in a function group, registered behind an inbound process code; `zcl_zsm_order_poster_bapi` is a placeholder class that implements `zif_zsm_order_poster` with a BAPI, and `zsm_msg` is the placeholder message class with messages 030 (posted) and 031 (not posted). The interface is the standard one shown above. Who commits in direct inbound processing depends on how the module is called **[verify: the commit handling of direct inbound processing in your release]**. Standard ABAP only.
+> 📝 **Contextual snippet** — a function module in a function group, registered behind an inbound process code; `zcl_zsm_order_poster_bapi` is a placeholder class that implements `zif_zsm_order_poster` with a BAPI (its check of `RETURN` is shown below the module), and `zsm_msg` is the placeholder message class with messages 030 (posted), 031 (not posted) and 032 (order not posted by the application). The interface is the standard one shown above. Who commits in direct inbound processing depends on how the module is called **[verify: the commit handling of direct inbound processing in your release]**. Standard ABAP only.
 
 ```abap
 FUNCTION zsm_fm_idoc_input_order
@@ -441,6 +477,26 @@ ENDFUNCTION.
 
 The module only translates: segments to an order, the outcome to a status. Everything that decides is in E3, which is tested without an IDoc.
 
+The BAPI poster reads the BAPI's `RETURN` table once and raises when it holds an error, so no caller sees the table ([Rule 6.9](../docs/ABAP-Development-Rules.md#69-turn-sy-subrc-and-bapi-return-tables-into-exceptions-at-the-boundary), [15-BAPIs](../15-BAPIs/README.md#-typical-bapi-call-pattern)):
+
+> 📝 **Contextual snippet** — the end of `zcl_zsm_order_poster_bapi`'s `post` method; the mapping of the order, the BAPI call into `return_messages` (type `bapiret2_t`) and `sales_document` are assumed. Not activated.
+
+```abap
+    " Only the error lines travel on; the first one goes into the status record
+    DATA(errors) = VALUE zif_zsm_order_poster=>messages(
+                     FOR line IN return_messages WHERE ( type CA 'EAX' )
+                     ( severity = line-type
+                       code     = |{ line-id }/{ line-number }| ) ).
+    IF errors IS NOT INITIAL.
+      RAISE EXCEPTION TYPE zcx_zsm_order_post_failed
+        MESSAGE e032(zsm_msg) WITH order-order_id
+        EXPORTING
+          messages = errors.
+    ENDIF.
+
+    result = sales_document.
+```
+
 ## 🧱 Custom IDoc Types and Extensions
 
 - **Extend before you create.** When a delivered basic type carries almost everything, add the missing fields in a segment of an extension, and fill it in the user exit or BAdI that the outbound or inbound processing of that message type offers **[verify: the enhancement points of the message type you extend]**.
@@ -468,7 +524,7 @@ Use the test tool and reprocessing in development and test systems; in productio
 
 - **Status records carry the message.** Fill the message fields of the status record from the application's message, so that the monitor shows why a document was not posted.
 - **Error workflow.** According to SAP's documentation, an inbound error stops the IDoc and starts an error work item in the responsible users' inboxes; a successful posting closes it. Outbound errors in the ALE layer also lead to a workflow. The settings are made in `WE46` **[verify: the error-handling settings in `WE46`]**; the workflow concepts are in [31-Business-Workflow](../31-Business-Workflow/README.md). SAP's classification lists `IDOC_ERROR_WORKFLOW_START` as classic API.
-- **Convert classic exceptions at the boundary**, as E1 does with the exceptions of `MASTER_IDOC_DISTRIBUTE` ([Rule 6.9](../docs/ABAP-Development-Rules.md#69-turn-sy-subrc-and-bapi-return-tables-into-exceptions-at-the-boundary)).
+- **Convert classic results at the boundary**, as E1 does with the exceptions of `MASTER_IDOC_DISTRIBUTE` and the BAPI poster with the `RETURN` table ([Rule 6.9](../docs/ABAP-Development-Rules.md#69-turn-sy-subrc-and-bapi-return-tables-into-exceptions-at-the-boundary)).
 
 ## ☁️ ABAP for Cloud Development and SAP S/4HANA Cloud
 
@@ -550,8 +606,9 @@ ENDCLASS.
 **E3's test include:**
 
 ```abap
-"! Test double for the poster: returns a prepared result and records
-"! whether it was called. It posts nothing.
+"! Test double for the poster: returns a prepared document number or
+"! raises a prepared exception, and records whether it was called. It
+"! posts nothing.
 CLASS lth_order_poster DEFINITION FINAL FOR TESTING.
   PUBLIC SECTION.
     INTERFACES zif_zsm_order_poster.
@@ -559,21 +616,27 @@ CLASS lth_order_poster DEFINITION FINAL FOR TESTING.
     DATA called TYPE abap_bool READ-ONLY.
 
     METHODS constructor
-      IMPORTING answer TYPE zif_zsm_order_poster=>posting.
+      IMPORTING document TYPE zif_zsm_order_poster=>document OPTIONAL
+                failure  TYPE REF TO zcx_zsm_order_post_failed OPTIONAL.
 
   PRIVATE SECTION.
-    DATA answer TYPE zif_zsm_order_poster=>posting.
+    DATA document TYPE zif_zsm_order_poster=>document.
+    DATA failure  TYPE REF TO zcx_zsm_order_post_failed.
 ENDCLASS.
 
 
 CLASS lth_order_poster IMPLEMENTATION.
   METHOD constructor.
-    me->answer = answer.
+    me->document = document.
+    me->failure  = failure.
   ENDMETHOD.
 
   METHOD zif_zsm_order_poster~post.
     called = abap_true.
-    result = answer.
+    IF failure IS BOUND.
+      RAISE EXCEPTION failure.
+    ENDIF.
+    result = document.
   ENDMETHOD.
 ENDCLASS.
 
@@ -601,7 +664,7 @@ CLASS ltc_order_inbound IMPLEMENTATION.
 
   METHOD posts_valid_order.
     " given
-    DATA(poster) = NEW lth_order_poster( VALUE #( document = '4711' ) ).
+    DATA(poster) = NEW lth_order_poster( document = '4711' ).
 
     " when
     DATA(result) = NEW zcl_zsm_order_inbound( poster )->process( order ).
@@ -609,11 +672,12 @@ CLASS ltc_order_inbound IMPLEMENTATION.
     " then
     cl_abap_unit_assert=>assert_equals( act = result-outcome exp = zcl_zsm_order_inbound=>posted ).
     cl_abap_unit_assert=>assert_equals( act = result-document exp = '4711' ).
+    cl_abap_unit_assert=>assert_initial( result-messages ).
   ENDMETHOD.
 
   METHOD rejects_order_without_items.
     " given
-    DATA(poster) = NEW lth_order_poster( VALUE #( document = '4711' ) ).
+    DATA(poster) = NEW lth_order_poster( document = '4711' ).
     CLEAR order-items.
 
     " when
@@ -626,8 +690,9 @@ CLASS ltc_order_inbound IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD rejects_when_posting_fails.
-    " given: the application answers with an error
-    DATA(poster) = NEW lth_order_poster( VALUE #( messages = VALUE #( ( severity = 'E' code = `CREDIT_LIMIT` ) ) ) ).
+    " given: the application does not post the order
+    DATA(messages) = VALUE zif_zsm_order_poster=>messages( ( severity = 'E' code = `CREDIT_LIMIT` ) ).
+    DATA(poster) = NEW lth_order_poster( failure = NEW zcx_zsm_order_post_failed( messages = messages ) ).
 
     " when
     DATA(result) = NEW zcl_zsm_order_inbound( poster )->process( order ).
@@ -635,13 +700,13 @@ CLASS ltc_order_inbound IMPLEMENTATION.
     " then
     cl_abap_unit_assert=>assert_equals( act = result-outcome exp = zcl_zsm_order_inbound=>rejected ).
     cl_abap_unit_assert=>assert_initial( result-document ).
-    cl_abap_unit_assert=>assert_equals( act = result-messages
-                                        exp = VALUE zif_zsm_order_poster=>messages( ( severity = 'E' code = `CREDIT_LIMIT` ) ) ).
+    cl_abap_unit_assert=>assert_equals( act = result-messages exp = messages ).
+    cl_abap_unit_assert=>assert_true( poster->called ).
   ENDMETHOD.
 ENDCLASS.
 ```
 
-> 📝 **Activation record.** E1's interface and exception class (`zif_zsm_order_sender`, `zcx_zsm_order_send_failed`) and E3 (`zif_zsm_order_poster`, `zcl_zsm_order_inbound` with its test include) were activated in both ABAP language versions: Standard ABAP and ABAP for Cloud Development. E1's implementation (`zcl_zsm_order_sender_idoc`) and E2 (`zcl_zsm_order_idoc_mapper` with its test include) were activated in Standard ABAP. All activations passed at the first attempt. The tests of E2 (3 methods, Standard ABAP) and E3 (3 methods, both versions) were run, and the test runs passed. The active versions were read back and matched the sources; the check tools returned no warnings. No unit test calls `MASTER_IDOC_DISTRIBUTE` or any IDoc or ALE function module; E1's implementation was not run. No IDoc was created, sent, tested in `WE19` or reprocessed; no partner profile, port, logical system, distribution model, process code or change-pointer setting was created or changed. E4 is a contextual snippet.
+> 📝 **Activation record.** E1's interface and exception class (`zif_zsm_order_sender`, `zcx_zsm_order_send_failed`) and E3 (`zcx_zsm_order_post_failed`, `zif_zsm_order_poster`, `zcl_zsm_order_inbound` with its test include) were activated in both ABAP language versions: Standard ABAP and ABAP for Cloud Development. E1's implementation (`zcl_zsm_order_sender_idoc`) and E2 (`zcl_zsm_order_idoc_mapper` with its test include) were activated in Standard ABAP. All activations passed at the first attempt. The tests of E2 (3 methods, Standard ABAP) and E3 (3 methods, both versions) were run, and the test runs passed. The active versions were read back and matched the sources; the check tools returned no warnings. The BAPI poster's check of `RETURN` is a contextual snippet: it passed the syntax check in Standard ABAP and was not activated. No unit test calls `MASTER_IDOC_DISTRIBUTE` or any IDoc or ALE function module; E1's implementation was not run. No IDoc was created, sent, tested in `WE19` or reprocessed; no partner profile, port, logical system, distribution model, process code or change-pointer setting was created or changed. E4 is a contextual snippet.
 
 ## 🧭 Scope Note
 
