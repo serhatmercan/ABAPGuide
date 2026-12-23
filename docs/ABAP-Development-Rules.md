@@ -1069,6 +1069,8 @@ CLASS zcx_zsm_order_not_found DEFINITION PUBLIC
   INHERITING FROM cx_static_check CREATE PUBLIC.
 ```
 
+Standalone examples in this guide inherit directly from the category class that 6.3 selects (`cx_static_check`, `cx_dynamic_check` or `cx_no_check`), so that each example activates without a root class. An application inherits from the team's root. [18-Debugging](../18-Debugging/README.md#-exception-handling) shows the hierarchy once, with a caller that catches the root.
+
 ### 6.3 Choose the exception category by what the caller can do
 
 The category decides whether the compiler forces callers to deal with the exception. Choosing it is a design decision, not a default.
