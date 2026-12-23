@@ -77,7 +77,7 @@ The released `CL_NUMBERRANGE_RUNTIME=>NUMBER_GET` has the same parameters as a c
 | 2 | The last number of the interval was returned |
 | 3 | Fewer numbers than requested were returned; `RETURNED_QUANTITY` says how many |
 
-**Example E1 — the number source.** Target: Standard ABAP and ABAP for Cloud Development.
+**Example E1 — the number source.** Target: Standard ABAP and ABAP for Cloud Development. The exception class inherits from `CX_STATIC_CHECK` so the example stands alone; in a real system it inherits from the team's root ([Rule 6.2](../docs/ABAP-Development-Rules.md#62-build-your-own-exception-hierarchy-below-zcx_zsm_)).
 
 ```abap
 "! Hands out the next order number.
