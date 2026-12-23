@@ -173,7 +173,7 @@ Type linkages are maintained in `SWE2` (*Maintain Event Type Linkages*). For own
 
 Raise events only for committed data ([Rule 7.20](../docs/ABAP-Development-Rules.md#720-raise-a-workflow-event-only-for-committed-data-in-the-update-task-or-after-the-callers-commit)). A workflow started for an order that is rolled back afterwards asks someone to approve something that does not exist.
 
-**Example E3 — announcing order events.** Target: interface and exception class Standard ABAP and ABAP for Cloud Development; the implementation Standard ABAP. The exception class keeps the inherited constructor, as in [24-Mail](../24-Mail/README.md#-design-compose-the-mail-send-it-through-an-interface).
+**Example E3 — announcing order events.** Target: interface and exception class Standard ABAP and ABAP for Cloud Development; the implementation Standard ABAP. The exception class keeps the inherited constructor, as in [24-Mail](../24-Mail/README.md#-design-compose-the-mail-send-it-through-an-interface). The exception class inherits from `CX_STATIC_CHECK` so the example stands alone; in a real system it inherits from the team's root ([Rule 6.2](../docs/ABAP-Development-Rules.md#62-build-your-own-exception-hierarchy-below-zcx_zsm_)).
 
 ```abap
 "! Raised when a business event about an order cannot be announced.
