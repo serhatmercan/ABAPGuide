@@ -5,6 +5,7 @@
 - **35 chapters**, with a lifecycle label on every technology.
 - **153 numbered rules for AI assistants:** copy [ai/AGENTS.md](ai/AGENTS.md) into your project, one line per rule ([Use It with Your AI Assistant](#-use-it-with-your-ai-assistant)).
 - **Measured:** in 6 tasks, the assistant made 3 mistakes that the tests did not catch without the rules, none with the full rule set, and one with an earlier compact file ([results](experiment/results/2026-11/README.md)).
+- **Context7:** indexed as `/serhatmercan/abapguide`, benchmark score 89 (as of 2026-12-23).
 
 A working reference for SAP ABAP as it is actually written in productive landscapes — from classic procedural and dynpro code through ABAP Objects to modern expression syntax and ABAP SQL. Built from accumulated real SAP project notes, patterns and examples, and organised so that each technology carries an explicit **lifecycle status**: what is current, what is classic but still live, and what is there for historical reference.
 
@@ -23,12 +24,11 @@ That last part is the point. Real SAP systems run several generations of ABAP at
 1. **Copy the rules into your project.** Put [ai/AGENTS.md](ai/AGENTS.md), one line per rule, at the root of your ABAP project. Claude Code, GitHub Copilot and Cursor can read a file of that name. Claude Code reads AGENTS.md only when the folder and the folders above it have no CLAUDE.md; with a CLAUDE.md, import the file there (`@path/to/AGENTS.md`). A project that uses both guides imports both files from its CLAUDE.md.
 2. **Use the guide as a reference.** Clone this repository next to your project, point your instruction file to it, and name chapters and rules in your prompts ("follow Chapter 24 and Rules 8.5 and 8.11").
 3. **Give it the full rule set** when cost matters less than detail: [docs/ABAP-Development-Rules.md](docs/ABAP-Development-Rules.md). In a [small experiment](experiment/README.md) it cost about 2.5 times as much as no rule file, the compact file about 1.5 times.
+4. **With Context7:** the guide is indexed as `/serhatmercan/abapguide`. Assistants with the Context7 MCP server query it on demand; this adds to the copied rules and does not replace them ([ai/README.md](ai/README.md#-context7)).
 
 [ai/README.md](ai/README.md) covers how each assistant reads these files, with an instruction snippet to paste, example prompts and how to keep your copy up to date.
 
 The experiment behind the rules is described in the blog post [Do Rules Help AI Assistants Write Better ABAP? I Measured It.](https://community.sap.com/t5/technology-blog-posts-by-members/do-rules-help-ai-assistants-write-better-abap-i-measured-it/ba-p/14541886) on SAP Community.
-
-Assistants with the Context7 MCP server can also query the guide on demand as `/serhatmercan/abapguide`. This adds to the copied rules and does not replace them; see [ai/README.md](ai/README.md#-context7).
 
 ## ✨ Highlights
 
