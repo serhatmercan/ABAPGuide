@@ -217,7 +217,109 @@ ENDTRY.
 
 **Raising your own exception** — from a class in your own hierarchy ([Rule 6.2](../docs/ABAP-Development-Rules.md#62-build-your-own-exception-hierarchy-below-zcx_zsm_)), in the category that matches what the caller can do ([Rule 6.3](../docs/ABAP-Development-Rules.md#63-choose-the-exception-category-by-what-the-caller-can-do)), with a T100 text ([Rules 6.4](../docs/ABAP-Development-Rules.md#64-take-exception-texts-from-a-message-class-through-the-t100-interfaces) and [6.5](../docs/ABAP-Development-Rules.md#65-raise-with-raise-exception-new-use-raise-exception-type--message-to-attach-a-t100-message)):
 
-> 📝 **Contextual snippet** — `zcx_zsm_invalid_quantity` is a placeholder exception class with the constructor parameter `quantity` and T100 texts from `zsm_msg`; `quantity` and `quantity_text` are assumed.
+**The hierarchy behind it.** The team's root for checked exceptions is abstract: callers catch it, nobody raises it. It implements `if_t100_dyn_msg` once for all its subclasses (Rule 6.4). Each situation that a caller may need to tell apart gets a final subclass.
+
+```abap
+"! Root of the team's checked exceptions. Callers catch it; only its
+"! subclasses are raised.
+CLASS zcx_zsm_static_error DEFINITION
+  PUBLIC
+  INHERITING FROM cx_static_check
+  ABSTRACT
+  CREATE PUBLIC.
+
+  PUBLIC SECTION.
+    INTERFACES if_t100_dyn_msg.
+ENDCLASS.
+
+
+CLASS zcx_zsm_static_error IMPLEMENTATION.
+ENDCLASS.
+```
+
+```abap
+"! A quantity is zero, negative or not a number.
+CLASS zcx_zsm_invalid_quantity DEFINITION
+  PUBLIC
+  INHERITING FROM zcx_zsm_static_error
+  FINAL
+  CREATE PUBLIC.
+
+  PUBLIC SECTION.
+    CONSTANTS: BEGIN OF invalid_quantity,
+                 msgid TYPE symsgid VALUE 'ZSM_MSG',
+                 msgno TYPE symsgno VALUE '010',
+                 attr1 TYPE scx_attrname VALUE 'QUANTITY',
+                 attr2 TYPE scx_attrname VALUE '',
+                 attr3 TYPE scx_attrname VALUE '',
+                 attr4 TYPE scx_attrname VALUE '',
+               END OF invalid_quantity.
+
+    DATA quantity TYPE i READ-ONLY.
+
+    METHODS constructor
+      IMPORTING textid   LIKE if_t100_message=>t100key OPTIONAL
+                previous LIKE previous OPTIONAL
+                quantity TYPE i OPTIONAL.
+ENDCLASS.
+
+
+CLASS zcx_zsm_invalid_quantity IMPLEMENTATION.
+  METHOD constructor ##ADT_SUPPRESS_GENERATION.
+    super->constructor( previous = previous ).
+    me->quantity = quantity.
+    CLEAR me->textid.
+    IF textid IS INITIAL.
+      if_t100_message~t100key = invalid_quantity.
+    ELSE.
+      if_t100_message~t100key = textid.
+    ENDIF.
+  ENDMETHOD.
+ENDCLASS.
+```
+
+The caller declares and catches the root, so a new subclass needs no change in the caller:
+
+```abap
+"! Checks an entered quantity and returns the reason if it is wrong.
+CLASS zcl_zsm_quantity_check DEFINITION PUBLIC FINAL CREATE PUBLIC.
+  PUBLIC SECTION.
+    "! @parameter quantity | Entered quantity
+    "! @parameter result   | Why the quantity is wrong; initial if it is valid
+    METHODS problem_of
+      IMPORTING quantity      TYPE i
+      RETURNING VALUE(result) TYPE string.
+
+  PRIVATE SECTION.
+    METHODS check
+      IMPORTING quantity TYPE i
+      RAISING   zcx_zsm_static_error.
+ENDCLASS.
+
+
+CLASS zcl_zsm_quantity_check IMPLEMENTATION.
+  METHOD problem_of.
+    TRY.
+        check( quantity ).
+      CATCH zcx_zsm_static_error INTO DATA(error).
+        " One clause for every checked exception of the team
+        result = error->get_text( ).
+    ENDTRY.
+  ENDMETHOD.
+
+  METHOD check.
+    IF quantity <= 0.
+      RAISE EXCEPTION NEW zcx_zsm_invalid_quantity( quantity = quantity ).
+    ENDIF.
+  ENDMETHOD.
+ENDCLASS.
+```
+
+> 📝 **Activation record.** `zcx_zsm_static_error`, `zcx_zsm_invalid_quantity` and `zcl_zsm_quantity_check` passed the syntax check and were activated together in Standard ABAP at the first attempt. The active versions were read back and matched the sources. Nothing was run, and the message class `zsm_msg` was not created. The raising snippet below is a contextual snippet and was not activated.
+
+Raising it, with the class's own text or a message the caller chooses:
+
+> 📝 **Contextual snippet** — `zcx_zsm_invalid_quantity` is the class above, and `zsm_msg` is the placeholder message class; `quantity` and `quantity_text` are assumed.
 
 ```abap
 " The class defines its own text
