@@ -175,7 +175,7 @@ CLASS zcl_zsm_table_authority IMPLEMENTATION.
 ENDCLASS.
 ```
 
-**Example E2 — a business class that asks first.** Target: Standard ABAP and ABAP for Cloud Development. The class plans the export of a table and refuses before it reaches any data.
+**Example E2 — a business class that asks first.** Target: Standard ABAP and ABAP for Cloud Development. The class plans the export of a table and refuses before it reaches any data. The exception class inherits from `CX_STATIC_CHECK` so the example stands alone; in a real system it inherits from the team's root ([Rule 6.2](../docs/ABAP-Development-Rules.md#62-build-your-own-exception-hierarchy-below-zcx_zsm_)).
 
 ```abap
 "! The current user is not authorized for the requested access.
