@@ -72,7 +72,7 @@ An outbound IDoc starts in one of three ways:
 
 Whether an IDoc is passed to the port at once or collected and sent later by `RSEOUT00` is set in the partner profile; SAP's support content (*IDoc Statuses List*) shows a collected IDoc in status 30 until `RSEOUT00` runs **[verify: immediate and collected dispatch, and whether the dispatch waits for the caller's COMMIT WORK]**. Either way, a reusable unit never commits; the program that owns the transaction does ([Rule 7.10](../docs/ABAP-Development-Rules.md#710-let-the-top-level-caller-own-the-transaction-reusable-units-never-commit-work)).
 
-**Example E1 — sending an order.** Target: interface and exception class Standard ABAP and ABAP for Cloud Development; the implementation Standard ABAP.
+**Example E1 — sending an order.** Target: interface and exception class Standard ABAP and ABAP for Cloud Development; the implementation Standard ABAP. The exception class inherits from `CX_STATIC_CHECK` so the example stands alone; in a real system it inherits from the team's root ([Rule 6.2](../docs/ABAP-Development-Rules.md#62-build-your-own-exception-hierarchy-below-zcx_zsm_)).
 
 ```abap
 "! Raised when an order cannot be handed to the IDoc interface. A
@@ -300,7 +300,7 @@ The module reads the data records of each IDoc, posts the business document and 
 
 Set the success status only for a posted document, and report every failure as status 51 with the application's messages ([Rule 7.21](../docs/ABAP-Development-Rules.md#721-set-an-idocs-success-status-only-for-a-posted-application-document-report-every-failure-as-an-error-status-with-the-applications-messages)). A 53 for a document that was not posted hides the error from everyone who monitors the interface.
 
-**Example E3 — the inbound decision.** Target: Standard ABAP and ABAP for Cloud Development. The class knows nothing about IDocs: it validates the order, posts it through an interface and decides `posted` or `rejected`. The poster checks the application's messages itself and raises `zcx_zsm_order_post_failed` when the order was not posted; the exception carries the error messages ([Rule 6.9](../docs/ABAP-Development-Rules.md#69-turn-sy-subrc-and-bapi-return-tables-into-exceptions-at-the-boundary)).
+**Example E3 — the inbound decision.** Target: Standard ABAP and ABAP for Cloud Development. The class knows nothing about IDocs: it validates the order, posts it through an interface and decides `posted` or `rejected`. The poster checks the application's messages itself and raises `zcx_zsm_order_post_failed` when the order was not posted; the exception carries the error messages ([Rule 6.9](../docs/ABAP-Development-Rules.md#69-turn-sy-subrc-and-bapi-return-tables-into-exceptions-at-the-boundary)). The exception class inherits from `CX_STATIC_CHECK` so the example stands alone; in a real system it inherits from the team's root ([Rule 6.2](../docs/ABAP-Development-Rules.md#62-build-your-own-exception-hierarchy-below-zcx_zsm_)).
 
 ```abap
 "! Raised when the application does not post an incoming order.
