@@ -596,6 +596,73 @@ add_item 10 2.
 add_item 20 5.
 ```
 
+### 3.20 Write conditions positively; use IS NOT and <> instead of a leading NOT
+
+A condition that says what must hold is read faster than its negation, and a double negation is a common source of wrong branches.
+
+Name Boolean methods and variables after the positive case. Write `IS NOT INITIAL`, `IS NOT BOUND` and `<>` instead of `NOT … IS INITIAL` or `NOT … =`; `IS NOT INITIAL` is fine, because it states the condition directly. Do not leave an `IF` branch empty to reach the `ELSE` branch. Readability decides: do not turn a condition around if it becomes harder to read.
+
+Clean ABAP recommends positive conditions, `IS NOT` instead of `NOT IS`, and no empty `IF` branches.
+
+```abap
+" ✅ the method is named after the positive case
+IF order_validator->is_releasable( order ) = abap_true.
+  release( order ).
+ENDIF.
+
+" ❌ a negated name with NOT in front
+IF NOT order_validator->is_not_releasable( order ) = abap_true.
+  release( order ).
+ENDIF.
+```
+
+```abap
+" ✅
+IF order IS NOT INITIAL.
+  process( order ).
+ENDIF.
+
+" ❌ the same check, with an empty branch instead of a turned condition
+IF order IS INITIAL.
+ELSE.
+  process( order ).
+ENDIF.
+```
+
+### 3.21 Prefer string functions to regular expressions; write a needed expression in PCRE and build it from named parts
+
+A string function says what it does in its name; a regular expression has to be decoded before it can be reviewed or tested.
+
+Use built-in functions such as `contains( )`, `find( )`, `to_upper( )` and `condense( )` where they do the job. Where a pattern is needed, write it in PCRE: according to the [ABAP Keyword Documentation](https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/index.htm), POSIX syntax is obsolete, and regular expressions in POSIX syntax are to be migrated to PCRE. Assemble a long pattern from constants whose names say what each part matches. [Examples/String-Functions.md](../Examples/String-Functions.md#-regular-expressions-pcre) shows PCRE in statements and functions.
+
+Clean ABAP recommends simpler methods and existing check functions instead of regular expressions, and assembling complex expressions from named parts.
+
+> ⚠️ **VERSION-DEPENDENT: PCRE.** According to the ABAP Keyword Documentation, PCRE and the `pcre` argument of the built-in functions came with release 7.55. On an older release, check which regular-expression syntax your system offers in the [ABAP Keyword Documentation](https://help.sap.com/doc/abapdocu_latest_index_htm/latest/en-US/index.htm).
+
+```abap
+" ✅
+IF contains( val = text sub = `;` ).
+  split_list( text ).
+ENDIF.
+
+" ❌ a pattern for what a string function already does
+IF contains( val = text pcre = `;` ).
+  split_list( text ).
+ENDIF.
+```
+
+```abap
+" ✅ a pattern assembled from named parts
+CONSTANTS order_prefix TYPE string VALUE `ORD-`.
+CONSTANTS year         TYPE string VALUE `\d{4}`.
+CONSTANTS sequence     TYPE string VALUE `-\d{6}`.
+
+DATA(order_id_pattern) = order_prefix && year && sequence.
+IF matches( val = order_id pcre = order_id_pattern ).
+  accept( order_id ).
+ENDIF.
+```
+
 ---
 
 ## 4 Constants, Enumerations and Booleans
@@ -876,6 +943,8 @@ Clean ABAP recommends methods that:
 - do one thing;
 - descend only one level of abstraction;
 - stay small.
+
+Keep the nesting of `IF`, `CASE` and loops shallow: return early on input checks (3.17), merge conditions that belong together and move inner blocks into methods.
 
 ```abap
 " ✅
@@ -2286,7 +2355,7 @@ AUTHORITY-CHECK OBJECT 'S_TABU_NAM'
 
 ## 9 Performance
 
-> **Lifecycle:** `CURRENT / RECOMMENDED`. For tools and techniques, see [19-Performance](../19-Performance/README.md). Database-side optimisation is outside the scope of this guide.
+> **Lifecycle:** `CURRENT / RECOMMENDED`. For tools and techniques, see [19-Performance](../19-Performance/README.md). HANA-specific tuning, such as the analysis of execution plans and the choice of table storage, is outside the scope of this guide; set-based ABAP SQL is not (9.2).
 
 ### 9.1 Measure before you optimise
 

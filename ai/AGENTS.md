@@ -39,6 +39,8 @@ Generated from `20-Best-Practices/README.md`, `docs/ABAP-Development-Rules.md` a
 - 3.17 Use `CHECK` only as an input check at the start of a method; prefer `IF … RETURN`
 - 3.18 Check references with `IS BOUND` and field symbols with `IS ASSIGNED` where they can be empty
 - 3.19 Do not write macros; use methods or expressions
+- 3.20 Write conditions positively; use IS NOT and <> instead of a leading NOT
+- 3.21 Prefer string functions to regular expressions; write a needed expression in PCRE and build it from named parts
 
 ## 4 Constants, Enumerations and Booleans
 - 4.1 Replace magic literals with named constants
