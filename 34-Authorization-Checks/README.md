@@ -416,7 +416,7 @@ For a developer, this means: when your transaction or service checks an object, 
 - **Own authorization objects** are repository objects in ADT. In the SAP BTP ABAP environment used for this chapter, `S_TABU_NAM` exists as an authorization object and as an object of type `SIA3`, and IAM apps (`SIA6`) were offered as creatable objects. How own objects, IAM apps, business catalogs and business roles fit together is **[verify: the IAM model for custom authorization objects in the SAP BTP ABAP environment]**.
 - **CDS access control** restricts which rows a CDS entity returns, with access conditions and PFCG conditions; `WITH PRIVILEGED ACCESS` switches it off ([Rule 8.3](../docs/ABAP-Development-Rules.md#83-use-with-privileged-access-only-with-a-written-justification)). It belongs to [CDSGuide](https://github.com/serhatmercan/CDSGuide).
 - **RAP authorization** checks in the behavior of a business object; the Keyword Documentation names the RAP-specific variant `AUTHORITY-CHECK DISABLE`. It belongs to the planned RAPGuide.
-- **Business roles and catalogs** in the Fiori launchpad belong to UIGuide.
+- **Business roles and catalogs** in the Fiori launchpad are outside the scope of this guide.
 
 ## 🧭 Scope Note
 

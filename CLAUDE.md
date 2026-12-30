@@ -41,10 +41,10 @@ Coding rules: docs/ABAP-Development-Rules.md. Cite rules by number (Rule 2.6).
   community MCP servers are not named.
 - Business workflow is Chapter 31 (`31-Business-Workflow`): SAP Business
   Workflow, BOR and IF_WORKFLOW classes, events and linkages, agents,
-  work items, flexible workflow, and testing without a workflow. The My
-  Inbox task UI belongs to UIGuide and RAP business events to the planned
-  RAPGuide; SAP Build Process Automation is outside the scope of this
-  guide. The chapter describes the hand-over only.
+  work items, flexible workflow, and testing without a workflow. RAP
+  business events belong to the planned RAPGuide; the My Inbox task UI
+  and SAP Build Process Automation are outside the scope of this guide.
+  The chapter describes the hand-over only.
 - IDoc and ALE are Chapter 32 (`32-IDoc-ALE`): IDoc structure, ports,
   partner profiles and the distribution model as configuration, outbound
   and inbound processing, monitoring, and testing without an IDoc. SAP
@@ -65,9 +65,10 @@ Coding rules: docs/ABAP-Development-Rules.md. Cite rules by number (Rule 2.6).
   check behind an interface, testing with the ABAP Unit authorization
   test environment, tracing a failed check, and authorization in ABAP
   for Cloud Development. Examples use the standard object `S_TABU_NAM`
-  (Rule 8.2). CDS access control belongs to CDSGuide, RAP authorization
-  to the planned RAPGuide, business roles and catalogs to UIGuide; role
-  and user administration are Basis work.
+  (Rule 8.2). CDS access control belongs to CDSGuide and RAP
+  authorization to the planned RAPGuide; business roles and catalogs are
+  outside the scope of this guide, and role and user administration are
+  Basis work.
 - Number ranges and change documents are Chapter 35
   (`35-Number-Ranges-Change-Documents`): number range objects, intervals
   and buffering, drawing a number with `CL_NUMBERRANGE_RUNTIME`, change

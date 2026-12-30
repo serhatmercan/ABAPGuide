@@ -298,7 +298,7 @@ ENDFUNCTION.
 
 ## 📥 Work Items, Business Workplace and My Inbox
 
-Users process work items in the **Business Workplace** (`SBWP`) in SAP GUI, or in the SAP Fiori app **My Inbox**. My Inbox shows the work items of the tasks that the user's business roles expose and needs the task processing service to be available **[verify: the roles and services My Inbox needs in your release]**. A custom task UI in My Inbox is built as a Fiori application; see the future UIGuide.
+Users process work items in the **Business Workplace** (`SBWP`) in SAP GUI, or in the SAP Fiori app **My Inbox**. My Inbox shows the work items of the tasks that the user's business roles expose and needs the task processing service to be available **[verify: the roles and services My Inbox needs in your release]**. A custom task UI in My Inbox is built as a Fiori application and is outside the scope of this guide.
 
 From ABAP, the classic `SAP_WAPI_*` modules read and process work items (for example `SAP_WAPI_GET_WORKITEM_DETAIL`, `SAP_WAPI_WORKITEM_COMPLETE`). SAP's classification lists them as classic API. Like `SAP_WAPI_CREATE_EVENT`, `SAP_WAPI_START_WORKFLOW` commits by default: its parameter `DO_COMMIT` defaults to `'X'`. Check the commit parameter of every `SAP_WAPI_*` module you call, and call them only where the program owns the transaction, or pass the parameter explicitly.
 
@@ -652,7 +652,7 @@ Not covered in this chapter:
 
 - **Modelling in the Workflow Builder** in depth: step types, loops, forks, container expressions.
 - **Organizational management** (organizational units, positions) behind agent determination.
-- **A custom task UI in My Inbox** — the future UIGuide.
+- **A custom task UI in My Inbox.**
 - **SAP Build Process Automation modelling.**
 - **RAP business events** — the planned RAPGuide.
 - **Release strategies** in purchasing and other functional approval Customizing.
