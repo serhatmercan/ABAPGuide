@@ -2,7 +2,10 @@
 
 Groups, in this order:
   Rules           docs(rules), fix(rules)
-  Chapters        docs(chNN), fix(chNN), one sub-list per chapter folder
+  Chapters        docs(chNN), fix(chNN), and a scope that names one chapter
+                  folder by a word of its name, such as docs(bapis) for
+                  15-BAPIs: one sub-list per chapter folder; docs(chapters)
+                  and fix(chapters) go into the sub-list "Several chapters"
   AI assistants   docs(ai), feat(tools), fix(tools)
   Experiment      docs(experiment), feat(experiment), fix(experiment)
   Repository      docs(readme), docs(claude), docs(examples), fix(examples),
@@ -38,6 +41,8 @@ RULES = "docs/ABAP-Development-Rules.md"
 AGENTS = "ai/AGENTS.md"
 SUBJECT = re.compile(r"^(?P<type>[a-z]+)(?:\((?P<scope>[^)]*)\))?!?: (?P<text>.+)$")
 GROUPS = ("Rules", "Chapters", "AI assistants", "Experiment", "Repository", "Other")
+# scopes that never name a chapter, even if a folder name contains the word
+RESERVED_SCOPES = {"readme", "claude", "examples", "git", "context7", "docs"}
 
 
 def git(*args: str, check: bool = True) -> str:
@@ -59,7 +64,21 @@ def commits(frm: str | None, to: str) -> list[tuple[str, str]]:
     return [tuple(line.split("\x1f", 1)) for line in out.splitlines() if line]
 
 
-def group_of(subject: str) -> tuple[str, str | None]:
+SEVERAL = "Several chapters"
+
+
+def chapter_of_scope(scope: str, names: dict[str, str]) -> str | None:
+    """Return the chapter number whose folder name has the scope as one of its words.
+
+    The match is case-insensitive and must be unique: a word shared by several
+    folders, such as "abap", names no chapter.
+    """
+    hits = [number for number, folder in names.items()
+            if scope.lower() in folder.lower().split("-")[1:]]
+    return hits[0] if len(hits) == 1 else None
+
+
+def group_of(subject: str, names: dict[str, str]) -> tuple[str, str | None]:
     m = SUBJECT.match(subject)
     if not m:
         return "Other", None
@@ -69,10 +88,16 @@ def group_of(subject: str) -> tuple[str, str | None]:
     chapter = re.fullmatch(r"ch(\d{2})", scope)
     if chapter:
         return "Chapters", chapter.group(1)
+    if scope == "chapters":
+        return "Chapters", SEVERAL
     if scope in ("ai", "tools"):
         return "AI assistants", None
     if scope == "experiment":
         return "Experiment", None
+    if scope and scope not in RESERVED_SCOPES:
+        number = chapter_of_scope(scope, names)
+        if number:
+            return "Chapters", number
     return "Repository", None
 
 
@@ -217,19 +242,21 @@ def build(frm: str | None, to: str, title: str | None) -> str:
 
     # commits by group
     grouped: dict[str, list] = {g: [] for g in GROUPS}
-    for sha, subject in items:
-        group, chapter = group_of(subject)
-        grouped[group].append((chapter, sha, subject))
     names = chapter_names(to)
+    for sha, subject in items:
+        group, chapter = group_of(subject, names)
+        grouped[group].append((chapter, sha, subject))
     for group in GROUPS:
         entries = grouped[group]
         if not entries:
             continue
         lines += [f"## {group} ({len(entries)})", ""]
         if group == "Chapters":
-            for chapter in sorted({c for c, _, _ in entries}):
+            # numbered chapters first, then the commits that touch several chapters
+            for chapter in sorted({c for c, _, _ in entries}, key=lambda c: (c == SEVERAL, c)):
                 sub = [(s, t) for c, s, t in entries if c == chapter]
-                lines.append(f"- **{names.get(chapter, 'Chapter ' + chapter)}** ({len(sub)})")
+                label = SEVERAL if chapter == SEVERAL else names.get(chapter, "Chapter " + chapter)
+                lines.append(f"- **{label}** ({len(sub)})")
                 lines += [f"  - {t} ({s})" for s, t in sub]
         else:
             lines += [f"- {t} ({s})" for _, s, t in entries]
