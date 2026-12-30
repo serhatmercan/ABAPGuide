@@ -24,7 +24,7 @@
     "Let the top-level caller own the transaction; reusable units such as methods and function modules never COMMIT WORK. (ABAPGuide Rule 7.10)",
     "Close BAPI calls with BAPI_TRANSACTION_COMMIT or BAPI_TRANSACTION_ROLLBACK, decided by the caller that owns the transaction. (ABAPGuide Rule 7.11)",
     "Check authorization wherever business data is read or changed, and evaluate sy-subrc after AUTHORITY-CHECK. (ABAPGuide Rule 8.1)",
-    "Never invent an authorization object; in examples, mark where the check belongs instead of naming an object. (ABAPGuide Rule 8.2)",
+    "Never invent an authorization object; in examples, mark where the check belongs instead of naming an object, unless the example is about exactly that standard object. (ABAPGuide Rule 8.2)",
     "Use WITH PRIVILEGED ACCESS only with a written justification. (ABAPGuide Rule 8.3)",
     "Never hard-code credentials, hosts, destinations or any other value that differs per system or user. (ABAPGuide Rule 8.5)",
     "Rate custom code by SAP's clean core levels A to D and record a target level per package: new code targets level A, level B needs a written reason, level C an ATC exemption. (ABAPGuide Rule 13.8)",
