@@ -17,7 +17,7 @@ A shared rule set keeps code consistent when readers move between guides. The ru
 - ABAPGuide
 - GWGuide
 - ABAP code in CDSGuide and CDS-Cookbook
-- ABAP-Cookbook, RAPGuide and HANAGuide, once they exist
+- RAPGuide (planned), once it exists
 
 Existing code is not rewritten just to comply. It is aligned when it is next changed, or in the planned pass for each guide.
 
@@ -2286,7 +2286,7 @@ AUTHORITY-CHECK OBJECT 'S_TABU_NAM'
 
 ## 9 Performance
 
-> **Lifecycle:** `CURRENT / RECOMMENDED`. For tools and techniques, see [19-Performance](../19-Performance/README.md). Database-side optimisation is the topic of HANAGuide (planned).
+> **Lifecycle:** `CURRENT / RECOMMENDED`. For tools and techniques, see [19-Performance](../19-Performance/README.md). Database-side optimisation is outside the scope of this guide.
 
 ### 9.1 Measure before you optimise
 
@@ -2296,7 +2296,7 @@ Intuition about where the time goes is usually wrong, and an optimisation withou
 
 Filtering, aggregating and joining where the data already is avoids moving rows that are thrown away later.
 
-Use the `WHERE`, `GROUP BY`, aggregate functions and joins of ABAP SQL. Deeper pushdown (CDS, AMDP) is outside ABAPGuide and belongs to HANAGuide (planned).
+Use the `WHERE`, `GROUP BY`, aggregate functions and joins of ABAP SQL. Deeper pushdown (CDS, AMDP) is outside the scope of ABAPGuide; [CDSGuide](https://github.com/serhatmercan/CDSGuide) covers CDS views and table functions implemented by AMDP.
 
 ```abap
 " ✅
