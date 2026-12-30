@@ -10,19 +10,20 @@ Coding rules: docs/ABAP-Development-Rules.md. Cite rules by number (Rule 2.6).
   chapters on these; link to Chapter 21 "Scope Boundary" instead.
 - ABAP Unit is Chapter 22 (`22-ABAP-Unit`); rule section 10 summarises,
   the chapter teaches.
-- Mail is Chapter 24 (`24-Mail`). A reusable mail component belongs to
-  the future ABAP-Cookbook; the chapter describes its design only.
+- Mail is Chapter 24 (`24-Mail`). A reusable mail component is outside
+  the scope of this guide; the chapter describes its design only.
 - HTTP and REST is Chapter 25 (`25-HTTP-REST`). OData belongs to GWGuide
-  and the future RAPGuide; link them, do not cover OData. A reusable REST
-  client or handler component belongs to the future ABAP-Cookbook.
+  and the planned RAPGuide; link them, do not cover OData. A reusable
+  REST client or handler component is outside the scope of this guide.
 - Table maintenance is Chapter 26 (`26-Maintenance-Views`): Customizing
   tables, SE54/SM30, maintenance views, view clusters and the business
   configuration maintenance of ABAP Cloud. The RAP business object behind
-  a business configuration app belongs to the future RAPGuide; the
+  a business configuration app belongs to the planned RAPGuide; the
   chapter describes the hand-over only.
 - Lock objects are Chapter 27 (`27-Lock-Objects`): the SAP lock concept,
   generated ENQUEUE_/DEQUEUE_ modules and the released lock API. Locking
-  in RAP belongs to the future RAPGuide; the chapter names the terms only.
+  in RAP belongs to the planned RAPGuide; the chapter names the terms
+  only.
 - Adobe forms are Chapter 28 (`28-Adobe-Forms`): form interface and form in
   SFP, calling a form and getting the PDF, ADS as a prerequisite, and the
   released forms API of ABAP for Cloud Development. Layout design, ADS
@@ -41,39 +42,40 @@ Coding rules: docs/ABAP-Development-Rules.md. Cite rules by number (Rule 2.6).
 - Business workflow is Chapter 31 (`31-Business-Workflow`): SAP Business
   Workflow, BOR and IF_WORKFLOW classes, events and linkages, agents,
   work items, flexible workflow, and testing without a workflow. The My
-  Inbox task UI belongs to UIGuide, RAP business events to RAPGuide, and
-  SAP Build Process Automation to the SAP-Architecture-Guide; the chapter
-  describes the hand-over only.
+  Inbox task UI belongs to UIGuide and RAP business events to the planned
+  RAPGuide; SAP Build Process Automation is outside the scope of this
+  guide. The chapter describes the hand-over only.
 - IDoc and ALE are Chapter 32 (`32-IDoc-ALE`): IDoc structure, ports,
   partner profiles and the distribution model as configuration, outbound
   and inbound processing, monitoring, and testing without an IDoc. SAP
-  Integration Suite and EDI landscapes belong to the SAP-Architecture-Guide,
-  OData to GWGuide and RAP business events to RAPGuide; the chapter
-  describes the hand-over only.
+  Integration Suite and EDI landscapes are outside the scope of this
+  guide; OData belongs to GWGuide and RAP business events to the planned
+  RAPGuide. The chapter describes the hand-over only.
 - The ABAP Dictionary is Chapter 33 (`33-ABAP-Dictionary`): domains, data
   elements, structures, table types, database tables with technical
   settings and indexes, foreign keys, check and text tables, search
   helps, changing an active table, enhancement categories and appends,
   classic Dictionary views as lifecycle reference, and what applies in
   ABAP for Cloud Development. CDS views, simple and enumerated types
-  belong to CDSGuide, database-specific features to HANAGuide; buffering
-  rules stay in 19 and table change logs in 26.
+  belong to CDSGuide, and so does AMDP as the implementation of CDS
+  table functions; other database-specific features are outside the scope
+  of this guide. Buffering rules stay in 19 and table change logs in 26.
 - Authorization checks are Chapter 34 (`34-Authorization-Checks`): the
   authorization concept, `AUTHORITY-CHECK`, where the check belongs, the
   check behind an interface, testing with the ABAP Unit authorization
   test environment, tracing a failed check, and authorization in ABAP
   for Cloud Development. Examples use the standard object `S_TABU_NAM`
   (Rule 8.2). CDS access control belongs to CDSGuide, RAP authorization
-  to RAPGuide, business roles and catalogs to UIGuide; role and user
-  administration are Basis work.
+  to the planned RAPGuide, business roles and catalogs to UIGuide; role
+  and user administration are Basis work.
 - Number ranges and change documents are Chapter 35
   (`35-Number-Ranges-Change-Documents`): number range objects, intervals
   and buffering, drawing a number with `CL_NUMBERRANGE_RUNTIME`, change
   document objects and their generated write object, reading change
   documents with `CL_CHDO_READ_TOOLS`, and testing with doubles. Examples
   never draw a number or write a change document. RAP numbering and RAP
-  change documents belong to RAPGuide; interval transport and archiving
-  are named only.
+  change documents belong to the planned RAPGuide; interval transport and
+  archiving are named only.
 - The rules experiment is `experiment/`: kit, frozen condition files,
   scripts and dated results in `experiment/results/<YYYY-MM>/`. Published
   results, `experiment/conditions/C/CLAUDE.md` and the scripts are frozen;
