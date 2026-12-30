@@ -18,6 +18,7 @@
     "Never call code cloud-ready unless the ATC check variant ABAP_CLOUD_READINESS or a compile under ABAP for Cloud Development passed. (ABAPGuide Rule 1.5)",
     "Name development objects by the object naming table: zcl_zsm_ classes, zif_zsm_ interfaces, zcx_zsm_ exception classes, zsm_t_ tables, where zsm is the placeholder for your namespace. (ABAPGuide Rule 2.6)",
     "Do not write statements the ABAP Keyword Documentation classifies as obsolete, such as MOVE, REFRESH, header lines or FORM routines. (ABAPGuide Rule 3.16)",
+    "Prefer string functions to regular expressions; write a needed expression in PCRE, because POSIX syntax is obsolete. (ABAPGuide Rule 3.21)",
     "Write strict ABAP SQL: a comma-separated field list, every ABAP host variable escaped with @, and INTO after the query clauses. (ABAPGuide Rule 7.1)",
     "Use FOR ALL ENTRIES only with a non-empty, de-duplicated driver table; an empty driver table removes the whole WHERE condition. (ABAPGuide Rule 7.4)",
     "Write only to your own tables; change SAP standard data through BAPIs or released APIs. (ABAPGuide Rule 7.9)",
