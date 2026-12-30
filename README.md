@@ -3,7 +3,7 @@
 **At a glance**
 
 - **35 chapters**, with a lifecycle label on every technology.
-- **158 numbered rules** in [docs/ABAP-Development-Rules.md](docs/ABAP-Development-Rules.md). 153 of them stand one line each in [ai/AGENTS.md](ai/AGENTS.md) for AI assistants; the 5 rules of section 0 say how the rule set itself works and are left out ([Use It with Your AI Assistant](#-use-it-with-your-ai-assistant)).
+- **160 numbered rules** in [docs/ABAP-Development-Rules.md](docs/ABAP-Development-Rules.md). 155 of them stand one line each in [ai/AGENTS.md](ai/AGENTS.md) for AI assistants; the 5 rules of section 0 say how the rule set itself works and are left out ([Use It with Your AI Assistant](#-use-it-with-your-ai-assistant)).
 - **Measured:** in 6 tasks, the assistant made 3 mistakes that the tests did not catch without the rules, none with the full rule set, and one with an earlier compact file ([results](experiment/results/2026-11/README.md)).
 - **Context7:** indexed as `/serhatmercan/abapguide`, benchmark score 89 (as of 2026-12-23).
 
