@@ -202,7 +202,7 @@ The tests confirmed:
 - Prefer string templates (`|...|`) over `CONCATENATE`, and built-in functions over the older statement forms.
 - Prefer `FIND` over `SEARCH`.
 - Use `CONDENSE ... NO-GAPS` deliberately — it removes *all* spaces; plain `CONDENSE` trims and collapses runs of blanks.
-- Use a regular expression only when a literal or `CP` pattern will not do — regex has a real cost over large tables.
+- Use a regular expression only when a literal, a string function or a `CP` pattern will not do — [Rule 3.21](../docs/ABAP-Development-Rules.md#321-prefer-string-functions-to-regular-expressions-write-a-needed-expression-in-pcre-and-build-it-from-named-parts).
 - Escape `*` and `+` with `#` when a `CP` pattern may contain them as literals.
 
 ## ⚠️ Common Mistakes
