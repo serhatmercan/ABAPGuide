@@ -499,7 +499,7 @@ Custom code in the dialog's events does not set its own locks on the maintained 
 
 ## 🧬 Locking in RAP
 
-> **Lifecycle:** `ABAP CLOUD / MODERN CONTEXT`. Named here so the terms are recognisable; RAP is covered by the future RAPGuide.
+> **Lifecycle:** `ABAP CLOUD / MODERN CONTEXT`. Named here so the terms are recognisable; RAP is covered by the planned RAPGuide.
 
 In the ABAP RESTful Application Programming Model, application code does not call the lock object. According to the ABAP Keyword Documentation:
 
@@ -508,7 +508,7 @@ In the ABAP RESTful Application Programming Model, application code does not cal
 - An **ETag** (`etag master`, `etag dependent`) gives optimistic concurrency control towards the client.
 - With **draft**, the active instance is locked exclusively for the duration of the draft, beyond one ABAP session, followed by an optimistic phase.
 
-Everything beyond these terms belongs to the future RAPGuide.
+Everything beyond these terms belongs to the planned RAPGuide.
 
 ## 🧪 Testing Code That Locks
 
@@ -685,7 +685,7 @@ ENDCLASS.
 - **Database locks** (`SELECT … FOR UPDATE`) are not covered beyond the reason they do not replace SAP locks.
 - **Shared memory locks** and the locks of shared objects are a different mechanism and not covered.
 - **Locks of transport requests and repository objects** (for example "Unlock Objects" in `SE03`) are not SAP locks in this sense; they belong with transports.
-- **RAP behavior definitions, EML and draft** belong to the future RAPGuide.
+- **RAP behavior definitions, EML and draft** belong to the planned RAPGuide.
 
 ## ✅ Best Practices
 

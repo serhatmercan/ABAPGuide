@@ -15,7 +15,7 @@ This chapter covers:
 - exceptions, addresses from configuration, personal data in mail;
 - testing mail code without sending a single mail.
 
-A reusable mail component — the same design with configuration, logging and retries built in — belongs to the future ABAP-Cookbook. This chapter describes its design and does not build it.
+A reusable mail component — the same design with configuration, logging and retries built in — is outside the scope of this guide. This chapter describes its design and does not build it.
 
 ## 🗺️ Standard ABAP and ABAP for Cloud Development at a Glance
 
@@ -192,7 +192,7 @@ ENDCLASS.
 
 The business class knows neither BCS nor the mail API. It decides that no mail is sent for an empty list, builds the body and the attachment, and reads every address from the settings.
 
-> 💡 **The future reusable component.** A shared mail component would add what every caller needs and this example leaves out: a settings class that reads a Customizing table, logging of every handover, and texts from a message class. Its public part stays the same interface, so callers and tests do not change.
+> 💡 **A reusable component.** A shared mail component would add what every caller needs and this example leaves out: a settings class that reads a Customizing table, logging of every handover, and texts from a message class. Its public part stays the same interface, so callers and tests do not change.
 
 ## ✉️ Sending Mail with BCS
 
@@ -585,7 +585,7 @@ The adapters E1 and E2 are not unit-tested: what they do is call the mail API, a
 
 ## 🧭 Scope Note
 
-- **A reusable mail component** with configuration, logging and retries belongs to the future ABAP-Cookbook; this chapter describes its design.
+- **A reusable mail component** with configuration, logging and retries is outside the scope of this guide; this chapter describes its design.
 - **SAPconnect and mail server setup** (nodes, send jobs, communication arrangements) is an administration task. Only the steps in the SAP BTP ABAP environment are summarised, in [Sending Mail with the Mail API](#-sending-mail-with-the-mail-api).
 - **Generating attachments** — spreadsheets are outside this chapter, and PDFs from forms are covered in [28-Adobe-Forms](../28-Adobe-Forms/README.md); see the attachments section for how the result is attached.
 - **Attachments to business documents** (Generic Object Services) are not mail attachments and not covered.

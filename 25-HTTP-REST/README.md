@@ -19,7 +19,7 @@ Most of these services exchange JSON. This chapter covers both directions, JSON 
 - security in handlers, exceptions, status codes and logging;
 - testing without a single network call.
 
-OData services are not covered here. Gateway services are the subject of [GWGuide](https://github.com/serhatmercan/GWGuide); RAP-based services belong to a future RAPGuide. A reusable REST client or handler component belongs to the future ABAP-Cookbook; this chapter describes its design and does not build it.
+OData services are not covered here. Gateway services are the subject of [GWGuide](https://github.com/serhatmercan/GWGuide); RAP-based services belong to the planned RAPGuide. A reusable REST client or handler component is outside the scope of this guide; this chapter describes its design and does not build it.
 
 ## 🗺️ Standard ABAP and ABAP for Cloud Development at a Glance
 
@@ -154,7 +154,7 @@ ENDCLASS.
 
 The business class validates its input before anything reaches the path ([Rule 8.4](../docs/ABAP-Development-Rules.md#84-build-dynamic-sql-and-other-dynamic-tokens-only-from-validated-input)): a value such as `../` never becomes part of a URL.
 
-> 💡 **The future reusable component.** A shared REST component would add what this example leaves out: a factory that reads the destination name from configuration, POST and PUT with a JSON body, CSRF handling, retries, and logging of every call. Its public part stays an interface like `zif_zsm_http_transport`, so callers and tests do not change.
+> 💡 **A reusable component.** A shared REST component would add what this example leaves out: a factory that reads the destination name from configuration, POST and PUT with a JSON body, CSRF handling, retries, and logging of every call. Its public part stays an interface like `zif_zsm_http_transport`, so callers and tests do not change.
 
 ## 📤 Calling an HTTP Service in Standard ABAP
 
@@ -631,11 +631,11 @@ The transports E1 and E2 and the handlers E3 are not unit-tested here: a transpo
 
 ## 🧭 Scope Note
 
-- **OData services** — Gateway and RAP — are covered by [GWGuide](https://github.com/serhatmercan/GWGuide) and a future RAPGuide.
+- **OData services** — Gateway and RAP — are covered by [GWGuide](https://github.com/serhatmercan/GWGuide) and the planned RAPGuide.
 - **SOAP web services**, consumer and provider proxies, and the Service Consumption Model are not covered.
 - **Multipart requests and file uploads** are not covered.
 - **Administration** — `SM59` destinations, `SICF` services, certificates, the Internet Communication Manager, communication systems and arrangements — is described only as far as the code depends on it.
-- **A reusable REST client or handler component** belongs to the future ABAP-Cookbook; this chapter describes its design.
+- **A reusable REST client or handler component** is outside the scope of this guide; this chapter describes its design.
 
 ## ✅ Best Practices
 

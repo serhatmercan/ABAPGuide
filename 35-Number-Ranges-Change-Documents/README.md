@@ -523,8 +523,8 @@ ENDTRY.
 
 - **Objects in ADT.** Number range objects and change document objects were created and activated in ABAP for Cloud Development; the change document object generated its write class there as well.
 - **Released APIs.** `CL_NUMBERRANGE_RUNTIME`, `CL_NUMBERRANGE_INTERVALS`, `CL_CHDO_WRITE_TOOLS` and `CL_CHDO_READ_TOOLS` are released.
-- **RAP numbering.** According to the ABAP Keyword Documentation, a RAP business object assigns keys by managed, early or late numbering. Late numbering assigns the final key in the saver method `adjust_numbers`, just before the save, which allows keys without gaps; early numbering in an unmanaged scenario uses a handler method `FOR NUMBERING`. RAP belongs to the future RAPGuide.
-- **RAP change documents.** The change document file format has a category for behavior definitions, and SAP's release lists contain XCO objects for change document logging options of behavior definitions. How a behavior definition declares change documents is **[verify: change documents in RAP behavior definitions]** and belongs to the future RAPGuide.
+- **RAP numbering.** According to the ABAP Keyword Documentation, a RAP business object assigns keys by managed, early or late numbering. Late numbering assigns the final key in the saver method `adjust_numbers`, just before the save, which allows keys without gaps; early numbering in an unmanaged scenario uses a handler method `FOR NUMBERING`. RAP belongs to the planned RAPGuide.
+- **RAP change documents.** The change document file format has a category for behavior definitions, and SAP's release lists contain XCO objects for change document logging options of behavior definitions. How a behavior definition declares change documents is **[verify: change documents in RAP behavior definitions]** and belongs to the planned RAPGuide.
 
 ## 🧪 Testing
 
@@ -541,7 +541,7 @@ Not covered in this chapter:
 - **Defining, changing and transporting intervals**, and their monitoring (`SNUM_CCMS`).
 - **Archiving and deleting change documents** (`CL_CHANGEDOCU_ARCHIVE`, `CL_CHDO_DELETE_TOOLS` are released).
 - **Change pointers** for ALE, which are built on change documents ([32-IDoc-ALE](../32-IDoc-ALE/README.md)).
-- **RAP numbering and RAP change documents** (RAPGuide).
+- **RAP numbering and RAP change documents** (planned RAPGuide).
 
 ## ✅ Best Practices
 

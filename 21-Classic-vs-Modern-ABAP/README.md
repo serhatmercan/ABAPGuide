@@ -219,7 +219,7 @@ According to the ABAP Keyword Documentation, ABAP Cloud is developed only in ADT
 
 ### Key-User and Side-by-Side Extensibility
 
-These two belong to the planned SAP-Architecture-Guide; this guide names them so that the boundary is clear:
+Both are outside the scope of this guide; it names them so that the boundary is clear. SAP's course [Practicing Clean Core Extensibility for SAP S/4HANA Cloud](https://learning.sap.com/courses/practicing-clean-core-extensibility-for-sap-s-4hana-cloud) introduces the extensibility model:
 
 - **Key-user extensibility** is meant for people who know the business process rather than ABAP: custom fields, custom logic in prepared places and similar adaptations, made in SAP Fiori apps instead of ADT **[verify: how key-user extensibility is done and which apps offer it]**. The ABAP Keyword Documentation lists ABAP for Key Users as a third language version for the code written there.
 - **Side-by-side extensibility** runs outside the SAP S/4HANA system, for example in the SAP BTP ABAP environment, and reaches SAP S/4HANA through its remote APIs, the objects with release contract C2 **[verify: SAP's description of side-by-side extensibility, including events]**. Code written in the SAP BTP ABAP environment follows the same rules as developer extensibility.

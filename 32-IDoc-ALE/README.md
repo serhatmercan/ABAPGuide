@@ -531,8 +531,8 @@ Use the test tool and reprocessing in development and test systems; in productio
 ABAP for Cloud Development has no released IDoc API: neither `MASTER_IDOC_DISTRIBUTE` nor the inbound framework nor the record structures. Integration uses:
 
 - **released APIs** of the business objects, for example OData and SOAP services ([GWGuide](https://github.com/serhatmercan/GWGuide) for OData);
-- **business events**, which notify other systems of changes (RAP business events: the future RAPGuide);
-- **SAP Integration Suite** for mappings, routing and partner connectivity, including EDI (the planned SAP-Architecture-Guide).
+- **business events**, which notify other systems of changes (RAP business events: the planned RAPGuide);
+- **SAP Integration Suite** for mappings, routing and partner connectivity, including EDI (outside the scope of this guide).
 
 Which API or event replaces a given IDoc is a per-scenario decision **[verify: SAP's statements on replacing specific IDoc message types]**. SAP S/4HANA also delivers application-specific EDI content for sales and purchasing with its own released structures and BAdIs; it belongs to those applications and is not the IDoc API. In Standard ABAP, the released ATC check `ATC_IDOC_CONS` (category "S/4HANA: Idoc Check") examines IDoc usage **[verify: what the check reports]**.
 
@@ -716,7 +716,7 @@ Not covered in this chapter:
 - **Setting up** ports, partner profiles, logical systems and the distribution model step by step.
 - **Serialization** of IDocs (`OBJ_TYPE`, `CHNUM`, `SERIALIZATION_INFO`) and IDoc archiving.
 - **Output determination** of the individual applications.
-- **SAP Integration Suite** mappings and EDI — the planned SAP-Architecture-Guide.
+- **SAP Integration Suite** mappings and EDI.
 
 ## ✅ Best Practices
 

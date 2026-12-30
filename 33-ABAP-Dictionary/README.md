@@ -635,7 +635,7 @@ Whether Dictionary views can be created in ABAP for Cloud Development is **[veri
 Not covered in this chapter:
 
 - **CDS:** view entities, simple and enumerated types, DDIC-based CDS views and access control belong to [CDSGuide](https://github.com/serhatmercan/CDSGuide).
-- **Database-specific features:** fuzzy search indexes, HANA-specific storage and AMDP belong to the HANAGuide.
+- **Database-specific features:** fuzzy search indexes and HANA-specific storage are outside the scope of this guide. AMDP, as the implementation of CDS table functions, is covered in [CDSGuide](https://github.com/serhatmercan/CDSGuide/blob/master/06-Built-In-Functions/Function.md).
 - **Running `SE14`:** adjustments and conversions of tables with data, and the repair of failed conversions.
 - **The Switch Framework**, replacement objects and tuning objects; global temporary tables are only named.
 

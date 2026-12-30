@@ -529,7 +529,7 @@ The log is evaluated in `SCU3`. Logging slows down every change to the table and
 
 ## ☁️ Business Configuration Maintenance in ABAP for Cloud Development
 
-> **Lifecycle:** `ABAP CLOUD / MODERN CONTEXT`. Described up to the point where the RAP business object begins; building it belongs to the future RAPGuide.
+> **Lifecycle:** `ABAP CLOUD / MODERN CONTEXT`. Described up to the point where the RAP business object begins; building it belongs to the planned RAPGuide.
 
 ABAP for Cloud Development has no dynpros ([21-Classic-vs-Modern-ABAP](../21-Classic-vs-Modern-ABAP/README.md#-what-changes-under-abap-cloud)), so there is no generated dialog and no `SM30`. Customizing is maintained in a Fiori app instead. According to SAP's documentation for the SAP BTP ABAP environment, the pieces are:
 
@@ -709,7 +709,7 @@ ENDCLASS.
 - **Business Configuration Sets (BC sets)**, the IMG and `SPRO`, and IMG activities are not covered.
 - **Client copy and client comparison** are administration and not covered.
 - **Mass upload of Customizing** is not covered; a rules class such as E4a is the part an upload program would reuse.
-- **The RAP business object** behind a business configuration app belongs to the future RAPGuide; this chapter describes the pieces and stops.
+- **The RAP business object** behind a business configuration app belongs to the planned RAPGuide; this chapter describes the pieces and stops.
 - **Custom lock handling in maintenance dialogs** belongs with lock objects; see [27-Lock-Objects](../27-Lock-Objects/README.md#-locks-in-maintenance-dialogs) and [Rule 7.12](../docs/ABAP-Development-Rules.md#712-protect-business-transactions-with-enqueue-locks).
 
 ## ✅ Best Practices

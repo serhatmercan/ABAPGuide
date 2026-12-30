@@ -25,7 +25,7 @@ This chapter covers:
 | Topic | Standard ABAP | ABAP for Cloud Development |
 |---|---|---|
 | Process engine | SAP Business Workflow; flexible workflow in SAP S/4HANA applications | SAP Build Process Automation |
-| Business object | BOR object type (`SWO1`) or ABAP class with `IF_WORKFLOW` | RAP business object (RAPGuide) |
+| Business object | BOR object type (`SWO1`) or ABAP class with `IF_WORKFLOW` | RAP business object (planned RAPGuide) |
 | Start | Event through an event linkage (`SWE2`), or a start from code | API trigger or event of SAP Build Process Automation; RAP business events |
 | Raising events in ABAP | `CL_SWF_EVT_EVENT`, `SAP_WAPI_CREATE_EVENT` | `RAISE ENTITY EVENT` in a RAP behavior pool; `IF_SWF_CPWF_API` |
 | Inbox | Business Workplace (`SBWP`), My Inbox | SAP Build Process Automation inbox **[verify: the inbox of SAP Build Process Automation for tasks started from ABAP]** |
@@ -346,8 +346,8 @@ SAP's release information lists these as released. Implementing a BAdI is shown 
 
 ABAP for Cloud Development has no Workflow Builder, no BOR and no released `IF_WORKFLOW`. Two mechanisms take its place; this guide names them and hands over:
 
-- **SAP Build Process Automation** models processes outside the ABAP system. A process starts through a trigger: a form, an API call or an event; the external system can be SAP S/4HANA or the SAP BTP ABAP environment, according to SAP's tutorial. From ABAP, the released `IF_SWF_CPWF_API` (created through `CL_SWF_CPWF_API_FACTORY_A4C`) offers, among others, `START_WORKFLOW`, `REGISTER_WORKFLOW`, `CANCEL_WORKFLOW`, `GET_WORKFLOW_STATUS`, `GET_WORKFLOW_LOG`, `GET_USER_TASK_INSTANCES`, `RAISE_EVENT` and `API_TRIGGER`; results come back through a class that implements `IF_SWF_CPWF_CALLBACK` **[verify: setup, parameters and communication arrangement]**. Process modelling belongs to the planned SAP-Architecture-Guide.
-- **RAP business events.** A RAP business object raises an event with `RAISE ENTITY EVENT` in its behavior pool, according to the ABAP Keyword Documentation preferably in the saver methods, and consumers react to it. RAP is outside this guide ([21-Classic-vs-Modern-ABAP](../21-Classic-vs-Modern-ABAP/README.md#-scope-boundary)); see the future RAPGuide.
+- **SAP Build Process Automation** models processes outside the ABAP system. A process starts through a trigger: a form, an API call or an event; the external system can be SAP S/4HANA or the SAP BTP ABAP environment, according to SAP's tutorial. From ABAP, the released `IF_SWF_CPWF_API` (created through `CL_SWF_CPWF_API_FACTORY_A4C`) offers, among others, `START_WORKFLOW`, `REGISTER_WORKFLOW`, `CANCEL_WORKFLOW`, `GET_WORKFLOW_STATUS`, `GET_WORKFLOW_LOG`, `GET_USER_TASK_INSTANCES`, `RAISE_EVENT` and `API_TRIGGER`; results come back through a class that implements `IF_SWF_CPWF_CALLBACK` **[verify: setup, parameters and communication arrangement]**. Process modelling is outside the scope of this guide.
+- **RAP business events.** A RAP business object raises an event with `RAISE ENTITY EVENT` in its behavior pool, according to the ABAP Keyword Documentation preferably in the saver methods, and consumers react to it. RAP is outside this guide ([21-Classic-vs-Modern-ABAP](../21-Classic-vs-Modern-ABAP/README.md#-scope-boundary)); see the planned RAPGuide.
 
 ## 🧪 Testing Workflow-Related ABAP
 
@@ -653,8 +653,8 @@ Not covered in this chapter:
 - **Modelling in the Workflow Builder** in depth: step types, loops, forks, container expressions.
 - **Organizational management** (organizational units, positions) behind agent determination.
 - **A custom task UI in My Inbox** — the future UIGuide.
-- **SAP Build Process Automation modelling** — the planned SAP-Architecture-Guide.
-- **RAP business events** — the future RAPGuide.
+- **SAP Build Process Automation modelling.**
+- **RAP business events** — the planned RAPGuide.
 - **Release strategies** in purchasing and other functional approval Customizing.
 - **Workflow container macros** (`SWC_*`) of older code.
 
