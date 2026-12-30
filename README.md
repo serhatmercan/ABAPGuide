@@ -3,7 +3,7 @@
 **At a glance**
 
 - **35 chapters**, with a lifecycle label on every technology.
-- **153 numbered rules for AI assistants:** copy [ai/AGENTS.md](ai/AGENTS.md) into your project, one line per rule ([Use It with Your AI Assistant](#-use-it-with-your-ai-assistant)).
+- **158 numbered rules** in [docs/ABAP-Development-Rules.md](docs/ABAP-Development-Rules.md). 153 of them stand one line each in [ai/AGENTS.md](ai/AGENTS.md) for AI assistants; the 5 rules of section 0 say how the rule set itself works and are left out ([Use It with Your AI Assistant](#-use-it-with-your-ai-assistant)).
 - **Measured:** in 6 tasks, the assistant made 3 mistakes that the tests did not catch without the rules, none with the full rule set, and one with an earlier compact file ([results](experiment/results/2026-11/README.md)).
 - **Context7:** indexed as `/serhatmercan/abapguide`, benchmark score 89 (as of 2026-12-23).
 
@@ -199,7 +199,7 @@ Never post system IDs, client numbers, user names, host names, customer data or 
 | [CDS-Cookbook](https://github.com/serhatmercan/CDS-Cookbook) | CDS and AMDP pattern library |
 | [GWGuide](https://github.com/serhatmercan/GWGuide) | SAP Gateway: SEGW and OData V2 |
 | [UIGuide](https://github.com/serhatmercan/UIGuide) | SAPUI5 and Fiori control and pattern reference |
-| [JSGuide](https://github.com/serhatmercan/JSGuide) | Plain JavaScript and browser APIs |
+| [JSGuide](https://github.com/serhatmercan/JSGuide) | JavaScript up to senior level: language, browser, Node.js, security, performance, testing |
 | [PYGuide](https://github.com/serhatmercan/PYGuide) | Python reference with verified outputs |
 
 ## 👤 Author
@@ -213,3 +213,5 @@ Never post system IDs, client numbers, user names, host names, customer data or 
 ## 📄 License
 
 Licensed under the [MIT License](LICENSE) — free to use for learning, teaching and reference.
+
+**Trademarks:** SAP, ABAP and other SAP products and services mentioned here are trademarks or registered trademarks of SAP SE or its affiliates in Germany and other countries. This is an independent project, not affiliated with or endorsed by SAP.
